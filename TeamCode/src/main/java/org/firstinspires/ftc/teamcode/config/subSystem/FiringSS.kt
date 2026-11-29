@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.config.subSystem
 
+import com.pedropathing.api.Paths
 import com.pedropathing.ivy.Command
 import com.pedropathing.ivy.commands.Commands
+import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.ivy.groups.Groups.sequential
 import com.pedropathing.ivy.pedro.PedroCommands
 import com.pedropathing.math.Pose
@@ -45,7 +47,7 @@ class FiringSS(
         ).requiring(robot.pollenBS)
     }
 
-    fun execFiring(autoTurn: Boolean): Command {
+    fun execFiring(auto: Boolean): Command {
         fun turnFun(): Command {
             fun turning(): Command { return Commands.instant { StateUtil.isTurning = true } }
             fun stop(): Command = Commands.instant { robot.follower.stop() }
@@ -61,16 +63,18 @@ class FiringSS(
                     }
                     .setEnd { StateUtil.isTurning = false }
             }
-            fun turn(): Command {
-                return PedroCommands.hold(robot.follower, Pose(
-                    robot.follower.pose().x(),
-                    robot.follower.pose().y(),
-                    MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot))
+            fun turn(): Command = Commands.lazy {
+                val cur = robot.follower.pose()
+                val heading = MathUtil.cellRadian(cur, this.fieldHalf, this.alliance, this.robot)
+                val target = Pose(cur.x() + 0.1, cur.y(), heading)
+                PedroCommands.follow(
+                    robot.follower,
+                    Paths.line(cur, target).constant(target)
                 )
             }
-            return sequential(turning(),stop(),turn(),notTurning())
+            return sequential(turning(), stop(), Groups.deadline(notTurning(), turn()))
         }
-        return if (autoTurn) {
+        return if (auto) {
             sequential(
                 //robot.led.flash(3, Robot.LEDColor.GREEN),
                 Commands.instant { StateUtil.isFiring = true },

@@ -27,16 +27,16 @@ class Robot(
         private val led: ServoEx = ServoEx(hardwareMap, "LED").setCachingTolerance(0.05)
         init { led.setPwm(PwmControl.PwmRange(500.0, 2500.0)) }
 
-        fun red() = led.set(Robot.LEDColor.RED.pos)
-        fun orange() = led.set(Robot.LEDColor.ORANGE.pos)
-        fun yellow() = led.set(Robot.LEDColor.YELLOW.pos)
-        fun sage() = led.set(Robot.LEDColor.SAGE.pos)
-        fun green() = led.set(Robot.LEDColor.GREEN.pos)
-        fun azure() = led.set(Robot.LEDColor.AZURE.pos)
-        fun blue() = led.set(Robot.LEDColor.BLUE.pos)
-        fun indigo() = led.set(Robot.LEDColor.INDIGO.pos)
-        fun violet() = led.set(Robot.LEDColor.VIOLET.pos)
-        fun white() = led.set(Robot.LEDColor.WHITE.pos)
+        fun red() = led.set(LEDColor.RED.pos)
+        fun orange() = led.set(LEDColor.ORANGE.pos)
+        fun yellow() = led.set(LEDColor.YELLOW.pos)
+        fun sage() = led.set(LEDColor.SAGE.pos)
+        fun green() = led.set(LEDColor.GREEN.pos)
+        fun azure() = led.set(LEDColor.AZURE.pos)
+        fun blue() = led.set(LEDColor.BLUE.pos)
+        fun indigo() = led.set(LEDColor.INDIGO.pos)
+        fun violet() = led.set(LEDColor.VIOLET.pos)
+        fun white() = led.set(LEDColor.WHITE.pos)
         fun off() = led.set(0.0)
 
         fun flash(count: Int, color: Robot.LEDColor): Command {
@@ -44,7 +44,7 @@ class Robot(
         }
     }
     enum class LEDColor(val pos: Double) {
-        RED(0.277),
+        RED(0.301),
         ORANGE(0.333),
         YELLOW(0.388),
         SAGE(0.444),
@@ -61,7 +61,7 @@ class Robot(
     var panels: TelemetryManager? = null
     fun initPanels() { panels = PanelsTelemetry.telemetry }
     lateinit var follower: Follower
-    val p: PoseFactory = PoseFactory.degrees()
+    var p: PoseFactory = PoseFactory.degrees()
     val bottomRedRefPose: Pose = Pose(57.0,55.0)
     val topRedRefPose: Pose = Pose(57.0,85.0)
     val bottomBlueRefPose: Pose = Pose(84.0,54.0)
@@ -75,17 +75,17 @@ class Robot(
     val pnpt by lazy { hardwareMap["pnpt"] as GoBildaPinpointDriver } // Control Hub I2C 2
     // Intake
     var intakeMCT: Double = 0.1
-    val intakeM1 by lazy { MotorEx(hardwareMap,"intake1",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; val intakeDef = 0.4
-    val intakeM2 by lazy { MotorEx(hardwareMap,"intake2",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; var intakeFire = 0.3
+    val intakeM1 by lazy { MotorEx(hardwareMap,"intake1",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; val intakeDef = 0.5 // CH Motor 0
+    val intakeM2 by lazy { MotorEx(hardwareMap,"intake2",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; var intakeFire = 0.3 // CH Motor 0
     val intakeMG by lazy { MotorGroup(intakeM1, intakeM2) }
     var intakeMPIDF = PIDFController(0.0005, 0.0, 0.000, 0.00035)
     // Shooter
     val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.001) as MotorEx }
-    val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx }
-    val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.1) as ServoEx }
+    val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx } // CH Servo 2
+    val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.1) as ServoEx } // CH Servo 0
     var fireMPIDF = PIDFController(0.04, 0.0, 0.0004, 0.0004)
     // Flower DeScorer
-    val flowerDS by lazy { ServoEx(hardwareMap,"fds1").setCachingTolerance(0.3) as ServoEx }  // Control Hub Servo 1
+    val flowerDS by lazy { ServoEx(hardwareMap,"fds").setCachingTolerance(0.3) as ServoEx }  // CH Servo 1
 
     // Tables and refs
 

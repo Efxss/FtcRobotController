@@ -104,13 +104,12 @@ abstract class TeleOpMode : OpMode() {
         resetRuntime()
         resetPose = when (alliance) {
             //Robot.Alliance.BLUE -> { Pose(83.61, 8.6, Math.toRadians(90.0)) } // Flower
-            Robot.Alliance.BLUE -> { Pose(83.61, 8.6, Math.toRadians(90.0)) } // Flower
-            //Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
+            Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
             Robot.Alliance.RED -> { Pose(132.3, 132.4, Math.toRadians(90.0)) }
         }
         Scheduler.schedule(intakeSS.runIntake())
         Scheduler.schedule(firingSS.calcHalf())
-        //robot.genTab()
+        robot.genTab()
         onStart()
     }
 
@@ -166,7 +165,9 @@ abstract class TeleOpMode : OpMode() {
                     intakeSS.speed = 0.1
                 }
             }
-            //robot.led.green();
+            robot.led.green()
+        } else {
+            robot.led.red()
         }
         onLoop()
     }

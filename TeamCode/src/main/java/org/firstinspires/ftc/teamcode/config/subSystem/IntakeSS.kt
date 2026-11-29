@@ -24,7 +24,7 @@ class IntakeSS(
     private var currentVel: Double = 0.0
     private var pidfVelocity: Double = 0.0
     private var velocityThreshold: Double = 480.0
-    private var milliAmpsThreshold: Double = 4000.0
+    private var milliAmpsThreshold: Double = 2000.0
     private var lastMilliAmps: Double = 0.0
     private var rev = true
 

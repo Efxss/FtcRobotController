@@ -14,12 +14,12 @@ import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.customOpMode.AutoOpMode
 import org.firstinspires.ftc.teamcode.config.pedroPathing.Constants
 
-@Autonomous(group = "Red Auto", name = "Bottom Cell Two Half Tip Park"/*, preselectTeleOp = "Teleop"*/)
+@Autonomous(group = "Red Auto", name = "Bottom Cell Two Half Tip Park Red"/*, preselectTeleOp = "Teleop"*/)
 class LoadedRedTwoAndHalf : AutoOpMode() {
     override val alliance = Robot.Alliance.RED
     lateinit var bottomCellStartWall: Pose
     override fun onInit() {
-        bottomCellStartWall = robot.p.of(55.0, 8.0, 90.0)
+        bottomCellStartWall = robot.p.of(31.0, 9.0, 90.0)
         robot.follower.setPose(bottomCellStartWall)
     }
 
@@ -31,27 +31,34 @@ class LoadedRedTwoAndHalf : AutoOpMode() {
     }
 
     fun runAuto(): Command {
-        val bottomCellPullOut: Pose = robot.p.of(55.0, 16.0, 90.0)
+        val bottomCellPullOut: Pose = robot.p.of(31.0, 21.0, 90.0)
 
-        val bottomFlowerOut: Pose = robot.p.of(28.0, 47.0, 180.0)
-        val bottomFlower: Pose = robot.p.of(11.2, 47.0, 180.0)
-        val bottomFlowerIn: Pose = robot.p.of(18.2, 47.0, 180.0)
-        val bottomFlowerScore: Pose = robot.p.of(34.0233, 121.2689, -55.0)
+        val bottomFlowerOut: Pose = robot.p.of(28.0, 46.0, 180.0)
+        val bottomFlower: Pose = robot.p.of(13.2, 46.0, 180.0)
+        val bottomFlowerIn: Pose = robot.p.of(16.2, 46.0, 180.0)
+        val bottomFlowerScore: Pose = robot.p.of(34.0233, 118.2689, -55.0)
 
-        val bottomFlowerScoreControl1: Pose = robot.p.of(33.5291, 42.6524, 0.0)
-        val bottomFlowerScoreSegment1Start: Pose = robot.p.of(34.0233, 121.2689, 180.0)
-        val bottomFlowerScoreSegment1End: Pose = robot.p.of(34.0233, 121.2689, 90.0)
-        val bottomFlowerScoreSegment2Heading: Pose = robot.p.of(34.0233, 121.2689, 90.0)
-        val bottomFlowerScoreSegment3Heading: Pose = robot.p.of(34.0233, 121.2689, -55.0)
+        val bottomFlowerScoreControl1: Pose = robot.p.of(33.5291, 41.6524, 0.0)
+        val bottomFlowerScoreSegment1Start: Pose = robot.p.of(34.0233, 120.2689, 180.0)
+        val bottomFlowerScoreSegment1End: Pose = robot.p.of(34.0233, 120.2689, 90.0)
+        val bottomFlowerScoreSegment2Heading: Pose = robot.p.of(34.0233, 120.2689, 90.0)
+        val bottomFlowerScoreSegment3Heading: Pose = robot.p.of(34.0233, 120.2689, -55.0)
 
-        val topFlower: Pose = robot.p.of(46.6, 126.0, 90.0)
-        val topFlowerControl1: Pose = robot.p.of(46.9796, 120.3153, 0.0)
-        val topFlowerOut: Pose = robot.p.of(46.6, 120.0, 90.0)
-        val topFlowerScore: Pose = robot.p.of(46.6, 118.0, -80.0)
+        val topFlower: Pose = robot.p.of(46.3, 125.0, 90.0)
+        val topFlowerControl1: Pose = robot.p.of(48.1672, 97.4875, 0.0)
+        val topFlowerOut: Pose = robot.p.of(46.6, 114.0, 90.0)
+        val topFlowerScore: Pose = robot.p.of(46.6, 119.0, -80.0)
 
-        val topFlowerScoreSegment1Start: Pose = robot.p.of(46.6, 118.0, 90.0)
-        val topFlowerScoreSegment1End: Pose = robot.p.of(46.6, 118.0, -80.0)
-        val topFlowerScoreSegment2Heading: Pose = robot.p.of(46.6, 118.0, -80.0)
+        val topFlowerScoreSegment1Start: Pose = robot.p.of(46.6, 117.0, 90.0)
+        val topFlowerScoreSegment1End: Pose = robot.p.of(46.6, 117.0, -80.0)
+        val topFlowerScoreSegment2Heading: Pose = robot.p.of(46.6, 117.0, -80.0)
+
+        val bottomSpikeOut = robot.p.of(9.5, 26.0, 270.0)
+        val bottomSpikeOutControl1 = robot.p.of(21.9914, 115.8159, 0.0)
+        val bottomSpikeOutControl2 = robot.p.of(7.7599, 42.5758, 0.0)
+        val bottomSpikeOutControl3 = robot.p.of(38.4145, 80.1943, 0.0)
+        val bottomSpike = robot.p.of(8.0, 11.0, 270.0)
+        val bottomSpikeStrafeOut = robot.p.of(15.0, 11.0, 270.0)
 
         fun bottomCellPullOut(): Path {
           return Paths.line(
@@ -172,13 +179,56 @@ class LoadedRedTwoAndHalf : AutoOpMode() {
             )
         }
 
+        fun bottomSpikeOut(): Path {
+            return Paths.curve(
+                topFlowerScore,
+                bottomSpikeOutControl1,
+                bottomSpikeOutControl2,
+                bottomSpikeOutControl3,
+                bottomSpikeOut
+            )
+            .constant(
+            bottomSpikeOut
+            )
+        }
+
+        fun bottomSpike(): Path {
+            return Paths.line(
+                bottomSpikeOut,
+                bottomSpike
+            )
+            .constant(
+                bottomSpike
+            )
+        }
+
+        fun bottomSpikeRepeatOut(): Path {
+            return Paths.line(
+                bottomSpike,
+                bottomSpikeStrafeOut
+            )
+            .constant(
+                bottomSpike
+            )
+        }
+
+        fun bottomSpikeRepeatIn(): Path {
+            return Paths.line(
+                bottomSpikeStrafeOut,
+                bottomSpike
+            )
+            .constant(
+                bottomSpike
+            )
+        }
+
         return Groups.sequential(
-            Groups.deadline(
-                Commands.waitMs(900.0),
-                Commands.instant { firingSS.hoodAngle = 0.0; firingSS.power = 0.75 },
-                PedroCommands.follow(robot.follower, bottomCellPullOut()),
-            ),
-            firingSS.execFiring(false),
+            //Groups.deadline(
+            //    //Commands.instant { firingSS.hoodAngle = 0.05; firingSS.power = 0.75 },
+            //),
+            PedroCommands.follow(robot.follower, bottomCellPullOut()),
+            Commands.waitMs(75.0),
+            firingSS.execFiring(true),
             Groups.parallel(
                 PedroCommands.follow(robot.follower, bottomFlowerOut()),
                 flowerDSS.down()
@@ -204,12 +254,12 @@ class LoadedRedTwoAndHalf : AutoOpMode() {
                     flowerDSS.back()
                 ),
             ),
-            Commands.instant { firingSS.hoodAngle = 0.14; firingSS.power = 0.8 },
+            //Commands.instant { firingSS.hoodAngle = 0.14; firingSS.power = 0.8 },
             Commands.waitMs(800.0),
-            firingSS.execFiring(false),
+            firingSS.execFiring(true),
             Groups.parallel(
                 PedroCommands.follow(robot.follower, topFlower()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.65))),
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.7))),
                 flowerDSS.down()
             ),
             Commands.waitMs(700.0),
@@ -223,9 +273,24 @@ class LoadedRedTwoAndHalf : AutoOpMode() {
             ),
             Commands.waitMs(200.0),
             PedroCommands.follow(robot.follower, topFlowerScore()),
-            Commands.instant { firingSS.hoodAngle = 0.02; firingSS.power = 0.7 },
+            //Commands.instant { firingSS.hoodAngle = 0.02; firingSS.power = 0.7 },
             Commands.waitMs(500.0),
-            firingSS.execFiring(false),
+            Groups.parallel(
+                flowerDSS.back(),
+                firingSS.execFiring(true),
+            ),
+            PedroCommands.follow(robot.follower, bottomSpikeOut()),
+            Commands.waitMs(50.0),
+            PedroCommands.follow(robot.follower, bottomSpike()
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.3))),
+            Groups.sequential(
+                PedroCommands.follow(robot.follower, bottomSpikeRepeatOut()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
+                ),
+                PedroCommands.follow(robot.follower, bottomSpikeRepeatIn()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.5))
+                ),
+            ),
         )
     }
 }
