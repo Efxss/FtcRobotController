@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-21T01:14:36.493Z",
+  "timestamp": "2026-11-29T22:40:55.897Z",
   "startPoint": {
-    "x": 55,
+    "x": 31,
     "y": 8,
     "name": "bottomCellStartWall",
     "locked": false,
@@ -20,14 +20,14 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 55,
-        "y": 18
+        "x": 31,
+        "y": 24
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
         "startDeg": 90,
-        "endDeg": 180,
+        "endDeg": 46,
         "degrees": 90,
         "reverse": false,
         "piecewiseHeading": {
@@ -94,7 +94,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.25,
+        "x": 13.25,
         "y": 47
       },
       "controlPoints": [],
@@ -121,11 +121,18 @@
       }
     },
     {
-      "kind": "atomic",
       "id": "line-mwpjdbun-8jem6q",
+      "color": "#4e79a7",
+      "name": "bottomFlowerScore",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
       "endPoint": {
         "x": 34.02332889520583,
-        "y": 121.2688650310904
+        "y": 119.27
       },
       "controlPoints": [
         {
@@ -174,26 +181,26 @@
             }
           ]
         }
-      },
-      "color": "#4e79a7",
+      }
+    },
+    {
+      "id": "line-mwpll8rz-co9d43",
+      "color": "#b07aa1",
+      "name": "topFlower",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "bottomFlowerScore"
-    },
-    {
       "kind": "atomic",
-      "id": "line-mwpll8rz-co9d43",
       "endPoint": {
         "x": 46.6,
         "y": 126
       },
       "controlPoints": [
         {
-          "x": 46.97956645610787,
-          "y": 120.31525407678538
+          "x": 49.167194623694186,
+          "y": 97.48751530537142
         }
       ],
       "heading": {
@@ -216,21 +223,21 @@
             }
           ]
         }
-      },
-      "color": "#b07aa1",
+      }
+    },
+    {
+      "id": "line-mwpm36qp-7p83hu",
+      "color": "#e15759",
+      "name": "topFlowerOut",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "topFlower"
-    },
-    {
       "kind": "atomic",
-      "id": "line-mwpm36qp-7p83hu",
       "endPoint": {
-        "x": 46.6,
-        "y": 120
+        "x": 46.63,
+        "y": 120.43
       },
       "controlPoints": [],
       "heading": {
@@ -253,21 +260,21 @@
             }
           ]
         }
-      },
-      "color": "#e15759",
+      }
+    },
+    {
+      "id": "line-mwpmigfg-qy1x5e",
+      "color": "#b07aa1",
+      "name": "topFlowerScore",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "topFlowerOut"
-    },
-    {
       "kind": "atomic",
-      "id": "line-mwpmigfg-qy1x5e",
       "endPoint": {
         "x": 46.6,
-        "y": 115
+        "y": 121
       },
       "controlPoints": [],
       "heading": {
@@ -301,6 +308,86 @@
             }
           ]
         }
+      }
+    },
+    {
+      "kind": "atomic",
+      "id": "line-mx2d0dko-4lzifg",
+      "endPoint": {
+        "x": 9.5,
+        "y": 22
+      },
+      "controlPoints": [
+        {
+          "x": 21.99142933548429,
+          "y": 115.81589147841231
+        },
+        {
+          "x": 7.759910544347708,
+          "y": 42.57582520282504
+        },
+        {
+          "x": 38.4145,
+          "y": 80.1943
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "reverse": true,
+        "degrees": 270,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      },
+      "color": "#59a14f",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "bottomSpikeOut"
+    },
+    {
+      "kind": "atomic",
+      "id": "line-mx2dyc30-romivl",
+      "endPoint": {
+        "x": 9.5,
+        "y": 11
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "reverse": true,
+        "degrees": 270,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
       },
       "color": "#b07aa1",
       "locked": false,
@@ -308,7 +395,44 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "topFlowerScore"
+      "name": "bottomSpike"
+    },
+    {
+      "kind": "atomic",
+      "id": "line-mx2ej27c-e8whya",
+      "endPoint": {
+        "x": 15,
+        "y": 11
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "reverse": true,
+        "degrees": 270,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      },
+      "color": "#9c755f",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "bottomSpikeStrafeOut"
     }
   ],
   "shapes": [
@@ -501,6 +625,18 @@
     {
       "kind": "path",
       "lineId": "line-mwpmigfg-qy1x5e"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx2d0dko-4lzifg"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx2dyc30-romivl"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx2ej27c-e8whya"
     }
   ],
   "fieldPoints": [],
