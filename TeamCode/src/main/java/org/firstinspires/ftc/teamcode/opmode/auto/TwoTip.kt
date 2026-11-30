@@ -1,0 +1,160 @@
+package org.firstinspires.ftc.teamcode.opmode.auto
+
+import com.pedropathing.api.Paths
+import com.pedropathing.api.PoseFactory
+import com.pedropathing.ivy.Command
+import com.pedropathing.ivy.commands.Commands
+import com.pedropathing.ivy.groups.Groups
+import com.pedropathing.ivy.pedro.PedroCommands
+import com.pedropathing.math.Pose
+import com.pedropathing.paths.Path
+import com.pedropathing.paths.interpolator.Interpolator
+import org.firstinspires.ftc.teamcode.config.Robot
+import org.firstinspires.ftc.teamcode.config.customOpMode.AutoOpMode
+import org.firstinspires.ftc.teamcode.config.pedroPathing.Constants
+
+open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
+    lateinit var bottomCellStartWall: Pose
+    override fun onInit() {
+        if (alliance == Robot.Alliance.BLUE) {
+            robot.p = PoseFactory.degrees().mirrorX(71.0).mirrorY(70.75)
+        }
+        bottomCellStartWall = robot.p.of(31.0, 9.0, 90.0)
+        robot.follower.setPose(bottomCellStartWall)
+    }
+    override fun onLoop() {
+    }
+
+    fun runAuto(): Command {
+        val bottomCellPullOut = robot.p.of(31.0, 24.0, 90.0)
+
+        val bottomSpikeOut = robot.p.of(9.0, 22.0, 270.0)
+        val bottomSpike = robot.p.of(9.0, 11.0, 270.0)
+        val bottomSpikeStrafeOut = robot.p.of(15.0, 11.0, 270.0)
+        val bottomSpikeScore = robot.p.of(34.0233, 119.27, 270.0)
+
+        val topFlowerOut = robot.p.of(46.63, 120.43, 90.0)
+        val topFlower = robot.p.of(46.6, 126.0, 90.0)
+
+        val topFlowerScore = robot.p.of(46.6, 121.0, -80.0)
+        val topFlowerScoreSegment1Start = robot.p.of(46.6, 121.0, 90.0)
+        val topFlowerScoreSegment1End = robot.p.of(46.6, 121.0, -80.0)
+        val topFlowerScoreSegment2Heading = robot.p.of(46.6, 121.0, -80.0)
+
+        val bottomFlowerOut = robot.p.of(28.0, 46.0, 180.0)
+        val bottomFlowerOutControl1 = robot.p.of(18.9327, 82.8566, 0.0)
+        val bottomFlowerIn: Pose = robot.p.of(16.2, 46.0, 180.0)
+        val bottomFlower = robot.p.of(13.25, 46.0, 180.0)
+
+        val bottomFlowerScore = robot.p.of(37.6167, 122.6025, -90.0)
+        val bottomFlowerScoreSegment1Start = robot.p.of(37.6167, 122.6025, 180.0)
+        val bottomFlowerScoreSegment1End = robot.p.of(37.6167, 122.6025, 270.0)
+        val bottomFlowerScoreSegment2Heading = robot.p.of(37.6167, 122.6025, 270.0)
+
+        val loadingZone = robot.p.of(17.142, 87.4495, 0.0)
+
+        fun bottomCellPullOut(): Path = Paths.line(bottomCellStartWall, bottomCellPullOut).constant(bottomCellPullOut)
+
+        fun bottomSpikeOut(): Path = Paths.line(bottomCellPullOut, bottomSpikeOut).constant(bottomSpikeOut)
+
+        fun bottomSpike(): Path = Paths.line(bottomSpikeOut, bottomSpike).constant(bottomSpike)
+
+        fun bottomSpikeRepeatOut(): Path = Paths.line(bottomSpike, bottomSpikeStrafeOut).constant(bottomSpike)
+
+        fun bottomSpikeRepeatIn(): Path = Paths.line(bottomSpikeStrafeOut, bottomSpike).constant(bottomSpike)
+
+        fun bottomSpikeScore(): Path = Paths.line(bottomSpike, bottomSpikeScore).constant(bottomSpikeScore)
+
+        fun topFlowerOut(): Path = Paths.line(bottomSpikeScore, topFlowerOut).constant(topFlowerOut)
+
+        fun topFlower(): Path = Paths.line(topFlowerOut, topFlower).constant(topFlower)
+
+        fun topFlowerRepeatOut(): Path = Paths.line(topFlower, topFlowerOut).constant(topFlower)
+
+        fun topFlowerRepeatIn(): Path = Paths.line(topFlowerOut, topFlower).constant(topFlower)
+
+        fun topFlowerScore(): Path = Paths.line(topFlower, topFlowerScore).heading(Interpolator.piecewise().until(0.9, Interpolator.linear(topFlowerScoreSegment1Start, topFlowerScoreSegment1End)).until(1.0, Interpolator.constant(topFlowerScoreSegment2Heading)))
+
+        fun bottomFlowerOut(): Path = Paths.curve(topFlowerScore, bottomFlowerOutControl1, bottomFlowerOut).constant(bottomFlowerOut)
+
+        fun bottomFlower(): Path = Paths.line(bottomFlowerOut, bottomFlower).constant(bottomFlower)
+
+        fun bottomFlowerRepeatOut(): Path = Paths.line(bottomFlower, bottomFlowerOut).constant(bottomFlower)
+
+        fun bottomFlowerRepeatIn(): Path = Paths.line(bottomFlowerOut, bottomFlowerIn).constant(bottomFlowerIn)
+
+        fun bottomFlowerScore(): Path = Paths.line(bottomFlower, bottomFlowerScore).heading(Interpolator.piecewise().until(0.25, Interpolator.linear(bottomFlowerScoreSegment1Start, bottomFlowerScoreSegment1End)).until(1.0, Interpolator.constant(bottomFlowerScoreSegment2Heading)))
+
+        fun loadingZone(): Path = Paths.line(bottomFlowerScore, loadingZone).constant(loadingZone)
+
+        return Groups.sequential(
+            PedroCommands.follow(robot.follower, bottomCellPullOut()),
+            Commands.waitMs(75.0),
+            firingSS.execFiring(true),
+            PedroCommands.follow(robot.follower, bottomSpikeOut()),
+            PedroCommands.follow(robot.follower, bottomSpike()
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.3))),
+            Groups.sequential(
+                PedroCommands.follow(robot.follower, bottomSpikeRepeatOut()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
+                ),
+                PedroCommands.follow(robot.follower, bottomSpikeRepeatIn()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.5))
+                ),
+            ),
+            PedroCommands.follow(robot.follower, bottomSpikeScore()),
+            firingSS.execFiring(true),
+            Groups.parallel(
+                PedroCommands.follow(robot.follower, topFlowerOut()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
+                ),
+                flowerDSS.down()
+            ),
+            Commands.waitMs(700.0),
+            Groups.sequential(
+                PedroCommands.follow(robot.follower, topFlowerRepeatOut()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
+                ),
+                PedroCommands.follow(robot.follower, topFlowerRepeatIn()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.5))
+                ),
+            ),
+            Commands.waitMs(200.0),
+            PedroCommands.follow(robot.follower, topFlowerScore()),
+            Commands.waitMs(50.0),
+            Groups.parallel(
+                firingSS.execFiring(true),
+                Groups.sequential(
+                    Commands.waitMs(75.0),
+                    flowerDSS.back(),
+                )
+            ),
+            Groups.parallel(
+                flowerDSS.down(),
+                PedroCommands.follow(robot.follower, bottomFlowerOut()),
+            ),
+            PedroCommands.follow(robot.follower, bottomFlower()
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
+            ),
+            Commands.waitMs(700.0),
+            Groups.sequential(
+                PedroCommands.follow(robot.follower, bottomFlowerRepeatOut()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
+                ),
+                PedroCommands.follow(robot.follower, bottomFlowerRepeatIn()
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.5))
+                ),
+            ),
+            Groups.parallel(
+                PedroCommands.follow(robot.follower, bottomFlowerScore()),
+                Groups.sequential(
+                    Commands.waitMs(300.0),
+                    flowerDSS.back()
+                ),
+            ),
+            Commands.waitMs(75.0),
+            firingSS.execFiring(true),
+            PedroCommands.follow(robot.follower, loadingZone())
+        )
+    }
+}
