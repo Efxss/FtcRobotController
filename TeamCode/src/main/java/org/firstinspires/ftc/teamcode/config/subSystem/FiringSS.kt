@@ -40,14 +40,13 @@ class FiringSS(
     fun letGo(): Command {
         return sequential(
             Commands.instant { robot.pollenBS.set(servoGo) },
-            //Commands.waitMs(1250.0),
-            Commands.waitMs(1000.0),
+            Commands.waitMs(500.0), // Was 1000
             Commands.instant { robot.pollenBS.set(servoBlock) },
             Commands.instant { StateUtil.isFiring = false },
         ).requiring(robot.pollenBS)
     }
 
-    fun execFiring(auto: Boolean): Command {
+    fun execFiring(autoTurn: Boolean): Command {
         fun turnFun(): Command {
             fun turning(): Command { return Commands.instant { StateUtil.isTurning = true } }
             fun stop(): Command = Commands.instant { robot.follower.stop() }
@@ -74,7 +73,7 @@ class FiringSS(
             }
             return sequential(turning(), stop(), Groups.deadline(notTurning(), turn()))
         }
-        return if (auto) {
+        return if (autoTurn) {
             sequential(
                 //robot.led.flash(3, Robot.LEDColor.GREEN),
                 Commands.instant { StateUtil.isFiring = true },

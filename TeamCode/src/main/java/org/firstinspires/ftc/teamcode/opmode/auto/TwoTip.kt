@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmode.auto
 import com.pedropathing.api.Paths
 import com.pedropathing.api.PoseFactory
 import com.pedropathing.ivy.Command
+import com.pedropathing.ivy.Scheduler
 import com.pedropathing.ivy.commands.Commands
 import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.ivy.pedro.PedroCommands
@@ -22,6 +23,11 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         bottomCellStartWall = robot.p.of(31.0, 9.0, 90.0)
         robot.follower.setPose(bottomCellStartWall)
     }
+
+    override fun onStart() {
+        Scheduler.schedule(runAuto())
+    }
+
     override fun onLoop() {
     }
 
@@ -116,7 +122,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
                 ),
                 PedroCommands.follow(robot.follower, topFlowerRepeatIn()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.5))
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.6))
                 ),
             ),
             Commands.waitMs(200.0),
@@ -142,7 +148,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
                 ),
                 PedroCommands.follow(robot.follower, bottomFlowerRepeatIn()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.5))
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.6))
                 ),
             ),
             Groups.parallel(
