@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-01T09:07:31.671Z",
+  "timestamp": "2026-12-01T16:43:44.291Z",
   "startPoint": {
     "x": 31,
     "y": 9,
@@ -28,7 +28,7 @@
         "type": "constant",
         "startDeg": 90,
         "endDeg": 46,
-        "degrees": 45,
+        "degrees": 90,
         "reverse": false,
         "piecewiseHeading": {
           "segments": [
@@ -316,8 +316,8 @@
       },
       "controlPoints": [
         {
-          "x": 18.93270830213257,
-          "y": 82.85662379517007
+          "x": 22.972026896530913,
+          "y": 80.67093926295715
         }
       ],
       "heading": {
