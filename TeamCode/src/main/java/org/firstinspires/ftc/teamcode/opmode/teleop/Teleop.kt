@@ -28,9 +28,6 @@ class Teleop : TeleOpMode() {
         @JvmField
         @Sorter(sort = 1)
         var privateWheelPower: Double = 0.78
-        //@JvmField
-        //@Sorter(sort = 6)
-        //var privateIntakeFire: Double = 0.3
     }
     override val alliance = Robot.Alliance.RED
 
@@ -48,7 +45,6 @@ class Teleop : TeleOpMode() {
         //}
         firingSS.hoodAngle = privateHoodAngle
         firingSS.power = privateWheelPower
-        //robot.intakeFire = privateIntakeFire
         //robot.fireMPIDF.setPIDF(fkp, fki, fkd, fkf)
         robot.follower.update()
         elapsedTime.reset()

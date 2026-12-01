@@ -71,19 +71,27 @@ class Robot(
         pnpt.setYawScalar(1.0015)
     }
     // Hardware
+
     val led by lazy { LED(hardwareMap) }
     val pnpt by lazy { hardwareMap["pnpt"] as GoBildaPinpointDriver } // Control Hub I2C 2
     // Intake
+
     var intakeMCT: Double = 0.1
-    val intakeM1 by lazy { MotorEx(hardwareMap,"intake1",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; val intakeDef = 0.5 // CH Motor 0
-    val intakeM2 by lazy { MotorEx(hardwareMap,"intake2",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; var intakeFire = 0.3 // CH Motor 0
+    val intakeFull = 0.1
+    val intakeFireFull = 0.3
+    val intakeFireNonFull = 0.6
+    val intakeDef = 0.5
+    val intakeM1 by lazy { MotorEx(hardwareMap,"intake1",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; // CH Motor 0
+    val intakeM2 by lazy { MotorEx(hardwareMap,"intake2",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; // CH Motor 0
     val intakeMG by lazy { MotorGroup(intakeM1, intakeM2) }
     var intakeMPIDF = PIDFController(0.0005, 0.0, 0.000, 0.00035)
+
     // Shooter
     val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.001) as MotorEx }
     val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx } // CH Servo 2
     val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.1) as ServoEx } // CH Servo 0
     var fireMPIDF = PIDFController(0.04, 0.0, 0.0004, 0.0004)
+
     // Flower DeScorer
     val flowerDS by lazy { ServoEx(hardwareMap,"fds").setCachingTolerance(0.3) as ServoEx }  // CH Servo 1
 

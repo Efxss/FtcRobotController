@@ -42,7 +42,7 @@ open class OneFire(override val alliance: Robot.Alliance) : AutoOpMode() {
 
         return Groups.sequential(
             Commands.waitMs(5000.0),
-            firingSS.execFiring(true),
+            firingSS.execFiring(),
             PedroCommands.follow(robot.follower, loadingZone())
         )
     }

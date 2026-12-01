@@ -46,7 +46,7 @@ class FiringSS(
         ).requiring(robot.pollenBS)
     }
 
-    fun execFiring(autoTurn: Boolean): Command {
+    fun execFiring(autoTurn: Boolean = true): Command {
         fun turnFun(): Command {
             fun turning(): Command { return Commands.instant { StateUtil.isTurning = true } }
             fun stop(): Command = Commands.instant { robot.follower.stop() }
@@ -77,7 +77,11 @@ class FiringSS(
             sequential(
                 //robot.led.flash(3, Robot.LEDColor.GREEN),
                 Commands.instant { StateUtil.isFiring = true },
-                Commands.instant { intakeSS.speed = robot.intakeFire },
+                Commands.instant {
+                    if (StateUtil.isIntakeFull) { intakeSS.speed = robot.intakeFireFull } else {
+                        intakeSS.speed = robot.intakeFireNonFull
+                    }
+                },
                 turnFun(),
                 letGo(),
                 Commands.waitMs(150.0),
@@ -87,7 +91,11 @@ class FiringSS(
             sequential(
                 //robot.led.flash(3, Robot.LEDColor.GREEN),
                 Commands.instant { StateUtil.isFiring = true },
-                Commands.instant { intakeSS.speed = robot.intakeFire },
+                Commands.instant {
+                    if (StateUtil.isIntakeFull) { intakeSS.speed = robot.intakeFireFull } else {
+                        intakeSS.speed = robot.intakeFireNonFull
+                    }
+                },
                 letGo(),
                 Commands.waitMs(150.0),
                 Commands.instant { intakeSS.speed = robot.intakeDef },
@@ -95,7 +103,7 @@ class FiringSS(
         }
     }
 
-    fun calcFiring(autoCalc: Boolean): Command {
+    fun calcFiring(autoCalc: Boolean = true): Command {
         return Commands.infinite {
             this.currentVel = robot.fireM.correctedVelocity
             if (autoCalc) {

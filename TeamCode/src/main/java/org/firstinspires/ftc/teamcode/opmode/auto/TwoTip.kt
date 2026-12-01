@@ -32,9 +32,12 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
     }
 
     fun runAuto(): Command {
-        val bottomCellPullOut = robot.p.of(31.0, 20.0, 90.0)
+        val bottomCellPullOut = robot.p.of(31.0, 14.0, 90.0)
 
-        val bottomSpikeOut = robot.p.of(9.0, 22.0, 270.0)
+        val bottomSpikeOut = robot.p.of(9.0, 20.0, 270.0)
+        val bottomSpikeOutSegment1Start = robot.p.of(9.0, 20.0, 45.0)
+        val bottomSpikeOutSegment1End = robot.p.of(9.0, 20.0, 270.0)
+        val bottomSpikeOutSegment2Heading = robot.p.of(9.0, 20.0, 270.0)
         val bottomSpike = robot.p.of(9.0, 10.5, 270.0)
         val bottomSpikeStrafeOut = robot.p.of(15.0, 10.5, 270.0)
         val bottomSpikeScore = robot.p.of(34.0233, 119.27, 270.0)
@@ -62,7 +65,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
 
         fun bottomCellPullOut(): Path = Paths.line(bottomCellStartWall, bottomCellPullOut).constant(bottomCellPullOut)
 
-        fun bottomSpikeOut(): Path = Paths.line(bottomCellPullOut, bottomSpikeOut).constant(bottomSpikeOut)
+        fun bottomSpikeOut(): Path = Paths.line(bottomCellPullOut, bottomSpikeOut).heading(Interpolator.piecewise().until(0.8969, Interpolator.linear(robot.follower.pose(), bottomSpikeOutSegment1End)).until(1.0, Interpolator.constant(bottomSpikeOutSegment2Heading)))
 
         fun bottomSpike(): Path = Paths.line(bottomSpikeOut, bottomSpike).constant(bottomSpike)
 
@@ -101,7 +104,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         return Groups.sequential(
             PedroCommands.follow(robot.follower, bottomCellPullOut()),
             Commands.waitMs(75.0),
-            firingSS.execFiring(true),
+            firingSS.execFiring(),
             PedroCommands.follow(robot.follower, bottomSpikeOut()),
             PedroCommands.follow(robot.follower, bottomSpike()
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.3))),
@@ -113,8 +116,14 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.5))
                 ),
             ),
-            PedroCommands.follow(robot.follower, bottomSpikeScore()),
-            firingSS.execFiring(true),
+            Groups.parallel(
+                PedroCommands.follow(robot.follower, bottomSpikeScore()),
+                Groups.sequential(
+                    Commands.waitMs(400.0),
+                    Commands.instant { intakeSS.speed = robot.intakeFull }
+                )
+            ),
+            firingSS.execFiring(),
             Groups.parallel(
                 PedroCommands.follow(robot.follower, topFlowerOut()),
                 flowerDSS.down()
@@ -139,8 +148,9 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
             //Commands.waitMs(200.0),
             PedroCommands.follow(robot.follower, topFlowerScore()),
             Commands.waitMs(50.0),
+            Commands.instant { intakeSS.speed = robot.intakeFull },
             Groups.parallel(
-                firingSS.execFiring(true),
+                firingSS.execFiring(),
                 Groups.sequential(
                     Commands.waitMs(75.0),
                     flowerDSS.back(),
@@ -166,12 +176,19 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                 PedroCommands.follow(robot.follower, bottomFlowerScore()),
                 Groups.sequential(
                     Commands.waitMs(750.0),
-                    flowerDSS.back()
+                    flowerDSS.back(),
+                    Commands.instant { intakeSS.speed = robot.intakeFull }
                 ),
             ),
             Commands.waitMs(75.0),
-            firingSS.execFiring(true),
-            PedroCommands.follow(robot.follower, loadingZone())
+            firingSS.execFiring(),
+            Groups.parallel(
+                PedroCommands.follow(robot.follower, loadingZone()),
+                flowerDSS.back(),
+                Commands.instant {
+                    listOf(firingSS.calcFiring(), firingSS.execFiring(), intakeSS.runIntake()).forEach { it.cancel() }
+                }
+            )
         )
     }
 }

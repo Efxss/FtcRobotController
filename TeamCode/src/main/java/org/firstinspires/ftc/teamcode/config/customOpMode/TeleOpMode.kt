@@ -149,7 +149,7 @@ abstract class TeleOpMode : OpMode() {
 
         if (gamepad1.leftBumperWasPressed()) { intakeSS.reverseIntake(true) }
         if (gamepad1.leftBumperWasReleased()) { intakeSS.reverseIntake(false) }
-        if (gamepad1.rightBumperWasPressed()) { firingSS.execFiring(true).schedule() }
+        if (gamepad1.rightBumperWasPressed()) { firingSS.execFiring().schedule() }
         if (gamepad1.crossWasPressed()) { robot.follower.setPose(resetPose) }
         if (gamepad1.circleWasPressed()) { StateUtil.isIntakeFullOver = true }
         if (gamepad1.triangleWasReleased()) {
@@ -163,7 +163,7 @@ abstract class TeleOpMode : OpMode() {
             if (!firstFullTimer.done()) return
             if (!StateUtil.isFiring) {
                 if (intakeRate.atTime()) {
-                    intakeSS.speed = 0.1
+                    intakeSS.speed = robot.intakeFull
                 }
             }
             robot.led.green()
@@ -175,7 +175,7 @@ abstract class TeleOpMode : OpMode() {
 
     final override fun stop() {
         intakeSS.runIntake().cancel()
-        listOf(firingSS.calcFiring(true), /*firingSS.calcHalf(),*/ firingSS.execFiring(false)).forEach { it.cancel() }
+        listOf(firingSS.calcFiring(), /*firingSS.calcHalf(),*/ firingSS.execFiring()).forEach { it.cancel() }
         onStop()
     }
 
