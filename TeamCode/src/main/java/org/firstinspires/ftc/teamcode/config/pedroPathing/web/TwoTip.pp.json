@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-30T03:45:48.739Z",
+  "timestamp": "2026-12-01T04:47:14.144Z",
   "startPoint": {
     "x": 31,
     "y": 9,
@@ -21,14 +21,14 @@
       "kind": "atomic",
       "endPoint": {
         "x": 31,
-        "y": 24
+        "y": 14
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
         "startDeg": 90,
         "endDeg": 46,
-        "degrees": 90,
+        "degrees": 45,
         "reverse": false,
         "piecewiseHeading": {
           "segments": [
@@ -58,25 +58,36 @@
       "kind": "atomic",
       "endPoint": {
         "x": 9,
-        "y": 22
+        "y": 20
       },
       "controlPoints": [],
       "heading": {
-        "type": "constant",
+        "type": "piecewise",
         "reverse": true,
         "degrees": 270,
-        "startDeg": 0,
-        "endDeg": 0,
+        "startDeg": 45,
+        "endDeg": 270,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 1,
+              "endProgress": 0.8969465648854962,
               "interpolationType": "linear",
               "reversed": false,
+              "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
+                "startDeg": 45,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.8969465648854962,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
               }
             }
           ]
@@ -668,8 +679,8 @@
     "strafeVelocity": 65,
     "aVelocity": 3.141592653589793,
     "kFriction": 0.1,
-    "rLength": 16,
-    "rWidth": 16,
+    "rLength": 17.5,
+    "rWidth": 17.5,
     "drivetrainOffsetX": 0,
     "drivetrainOffsetY": 0,
     "safetyMargin": 1,
