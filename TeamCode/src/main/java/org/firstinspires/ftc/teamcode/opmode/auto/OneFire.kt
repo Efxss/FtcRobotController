@@ -41,9 +41,16 @@ open class OneFire(override val alliance: Robot.Alliance) : AutoOpMode() {
         fun loadingZone(): Path = Paths.curve(topCellStartWall, loadingZoneControl1, loadingZone).heading(Interpolator.piecewise().until(0.2008, Interpolator.constant(loadingZoneSegment1Heading)).until(0.9855, Interpolator.linear(loadingZoneSegment2Start, loadingZoneSegment2End)).until(1.0, Interpolator.constant(loadingZoneSegment3Heading)))
 
         return Groups.sequential(
+            Commands.instant { intakeSS.speed = robot.intakeFull },
             Commands.waitMs(5000.0),
             firingSS.execFiring(),
-            PedroCommands.follow(robot.follower, loadingZone())
+            Groups.parallel(
+                PedroCommands.follow(robot.follower, loadingZone()),
+                flowerDSS.back(),
+                Commands.instant {
+                    listOf(firingSS.calcFiring(), firingSS.execFiring(), intakeSS.runIntake()).forEach { it.cancel() }
+                }
+            )
         )
     }
 }

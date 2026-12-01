@@ -52,7 +52,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val topFlowerScoreSegment2Heading = robot.p.of(46.6, 121.0, -80.0)
 
         val bottomFlowerOut = robot.p.of(28.0, 46.0, 180.0)
-        val bottomFlowerOutControl1 = robot.p.of(18.9327, 82.8566, 0.0)
+        val bottomFlowerOutControl1 = robot.p.of(22.972, 80.6709, 0.0)
         val bottomFlowerIn: Pose = robot.p.of(16.2, 46.0, 180.0)
         val bottomFlower = robot.p.of(13.25, 46.0, 180.0)
 
@@ -102,12 +102,13 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         fun loadingZone(): Path = Paths.line(bottomFlowerScore, loadingZone).constant(loadingZone)
 
         return Groups.sequential(
+            Commands.instant { intakeSS.speed = robot.intakeFull },
             PedroCommands.follow(robot.follower, bottomCellPullOut()),
             Commands.waitMs(75.0),
             firingSS.execFiring(),
             PedroCommands.follow(robot.follower, bottomSpikeOut()),
             PedroCommands.follow(robot.follower, bottomSpike()
-                .with(Constants.foresightConfig.maxPathSpeed.at(0.3))),
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.4))),
             Groups.sequential(
                 PedroCommands.follow(robot.follower, bottomSpikeRepeatOut()
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
@@ -136,19 +137,24 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
                 ),
                 PedroCommands.follow(robot.follower, topFlowerRepeatIn()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.6))
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
                 ),
                 PedroCommands.follow(robot.follower, topFlowerRepeatOutTwo()
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
                 ),
                 PedroCommands.follow(robot.follower, topFlowerRepeatInTwo()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.6))
+                    .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
                 ),
             ),
             //Commands.waitMs(200.0),
-            PedroCommands.follow(robot.follower, topFlowerScore()),
+            Groups.parallel(
+                PedroCommands.follow(robot.follower, topFlowerScore()),
+                Groups.sequential(
+                    Commands.waitMs(200.0),
+                    Commands.instant { intakeSS.speed = robot.intakeFull },
+                )
+            ),
             Commands.waitMs(50.0),
-            Commands.instant { intakeSS.speed = robot.intakeFull },
             Groups.parallel(
                 firingSS.execFiring(),
                 Groups.sequential(
