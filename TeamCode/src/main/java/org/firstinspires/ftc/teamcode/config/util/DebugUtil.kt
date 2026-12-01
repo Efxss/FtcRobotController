@@ -47,7 +47,7 @@ class DebugUtil(
             addData("Follower Pose Y", follower.pose().y())
             addData("Follower Heading", Math.toDegrees(follower.pose().heading()))
             addData("Deg To Cell", Math.toDegrees(MathUtil.cellRadian(follower.pose(), fieldHalf, alliance, robot)))
-            addData("Dist To Bottom Blue Cell", follower.pose().distance(robot.bottomBlueRefPose))
+            addData("Dist To Bottom Red Cell", follower.pose().distance(robot.bottomRedRefPose))
             addLine("")
             addLine("=== HardWare ===")
             addData("Intake 1 Speed", robot.intakeM1.velocity)

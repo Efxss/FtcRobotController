@@ -62,8 +62,8 @@ class Robot(
     fun initPanels() { panels = PanelsTelemetry.telemetry }
     lateinit var follower: Follower
     var p: PoseFactory = PoseFactory.degrees()
-    val bottomRedRefPose: Pose = Pose(57.0,55.0)
-    val topRedRefPose: Pose = Pose(57.0,85.0)
+    val bottomRedRefPose: Pose = Pose(58.0,54.0)
+    val topRedRefPose: Pose = Pose(58.0,85.0)
     val bottomBlueRefPose: Pose = Pose(84.0,54.0)
     val topBlueRefPose: Pose = Pose(84.0,85.0)
     fun initPedro() {
@@ -100,6 +100,7 @@ class Robot(
         // Flywheel Power
         fireTab.apply {
             add(27.5, 0.75)
+            add(40.0, 0.76)
             add(45.0, 0.75)
             add(47.9, 0.79)
             add(56.68, 0.8)
@@ -109,7 +110,8 @@ class Robot(
         // Hood Angle
         fireHoodTab.apply {
             add(27.5, 0.0)
-            add(45.0, 0.11)
+            add(40.0, 0.07)
+            add(45.0, 0.14)
             add(47.9, 0.16)
             add(56.68, 0.165)
             add(95.85, 0.16)

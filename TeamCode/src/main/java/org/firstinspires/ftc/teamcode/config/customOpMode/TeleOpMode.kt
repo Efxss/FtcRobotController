@@ -104,7 +104,8 @@ abstract class TeleOpMode : OpMode() {
         resetRuntime()
         resetPose = when (alliance) {
             //Robot.Alliance.BLUE -> { Pose(83.61, 8.6, Math.toRadians(90.0)) } // Flower
-            Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
+            //Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
+            Robot.Alliance.BLUE -> { Pose(31.51244396299828, 21.025686188945624, Math.toRadians(50.73328936230447)) }
             Robot.Alliance.RED -> { Pose(132.3, 132.4, Math.toRadians(90.0)) }
         }
         Scheduler.schedule(intakeSS.runIntake())

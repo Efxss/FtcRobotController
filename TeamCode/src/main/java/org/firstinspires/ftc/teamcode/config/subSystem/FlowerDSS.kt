@@ -8,7 +8,7 @@ class FlowerDSS(
     private val robot: Robot
 ) {
     private val servoBack = 0.0
-    private val servoGo = 0.475
+    private val servoGo = 0.53
 
     init {
         robot.flowerDS.inverted = true

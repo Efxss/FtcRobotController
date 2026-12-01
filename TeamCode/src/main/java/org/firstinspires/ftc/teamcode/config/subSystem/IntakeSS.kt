@@ -34,13 +34,13 @@ class IntakeSS(
             if (StateUtil.isIntakeFullOver) {
                 StateUtil.isIntakeFull = false
                 this.speed = robot.intakeDef
-                StateUtil.isIntakeFullOver = false
             }
             if ((abs(robot.intakeM1.velocity) <= this.velocityThreshold) &&
                 abs(robot.intakeM1.motorEx.getCurrent(CurrentUnit.MILLIAMPS) - lastMilliAmps) <= milliAmpsThreshold) {
                 StateUtil.isIntakeFull = true
             } else {
                 StateUtil.isIntakeFull = false
+                StateUtil.isIntakeFullOver = false
             }
             this.currentVel = robot.intakeM1.correctedVelocity
             this.pidfVelocity = robot.intakeMPIDF.calculate(this.currentVel, MathUtil.pidfPower(this.speed))
