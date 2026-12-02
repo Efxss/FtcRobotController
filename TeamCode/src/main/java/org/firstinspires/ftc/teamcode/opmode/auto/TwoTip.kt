@@ -106,6 +106,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
             PedroCommands.follow(robot.follower, bottomCellPullOut()),
             Commands.waitMs(75.0),
             firingSS.execFiring(),
+            Commands.waitMs(7500.0),
             PedroCommands.follow(robot.follower, bottomSpikeOut()),
             PedroCommands.follow(robot.follower, bottomSpike()
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.4))),
@@ -146,15 +147,8 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
                 ),
             ),
-            //Commands.waitMs(200.0),
-            Groups.parallel(
-                PedroCommands.follow(robot.follower, topFlowerScore()),
-                Groups.sequential(
-                    Commands.waitMs(200.0),
-                    Commands.instant { intakeSS.speed = robot.intakeFull },
-                )
-            ),
-            Commands.waitMs(50.0),
+            Commands.instant { intakeSS.speed = robot.intakeFull },
+            PedroCommands.follow(robot.follower, topFlowerScore()),
             Groups.parallel(
                 firingSS.execFiring(),
                 Groups.sequential(

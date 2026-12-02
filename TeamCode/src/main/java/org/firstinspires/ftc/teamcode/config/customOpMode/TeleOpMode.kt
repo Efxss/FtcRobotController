@@ -105,8 +105,9 @@ abstract class TeleOpMode : OpMode() {
         resetPose = when (alliance) {
             //Robot.Alliance.BLUE -> { Pose(83.61, 8.6, Math.toRadians(90.0)) } // Flower
             //Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
-            Robot.Alliance.BLUE -> { Pose(31.51244396299828, 21.025686188945624, Math.toRadians(50.73328936230447)) }
-            Robot.Alliance.RED -> { Pose(132.3, 132.4, Math.toRadians(90.0)) }
+            Robot.Alliance.BLUE -> { Pose(31.362778070404776, 14.482445904589074, Math.toRadians(55.69076702039937)) }
+            Robot.Alliance.RED -> { Pose(33.2297545906127, 15.601650448296015, Math.toRadians(56.80984570458177)) }
+            //Robot.Alliance.RED -> { Pose(132.3, 132.4, Math.toRadians(90.0)) }
         }
         Scheduler.schedule(intakeSS.runIntake())
         Scheduler.schedule(firingSS.calcHalf())

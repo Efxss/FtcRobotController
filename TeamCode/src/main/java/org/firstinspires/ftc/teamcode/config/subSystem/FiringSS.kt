@@ -29,9 +29,11 @@ class FiringSS(
     private var pidfVelocity: Double = 0.0
     private val servoBlock: Double = 0.18
     private val servoGo: Double = 0.42
-    private val initRampVel = 0.22
-    private val lastRampVel = 0.24
-    private val lastBallTimer: Timing.Timer = Timing.Timer(140, java.util.concurrent.TimeUnit.MILLISECONDS)
+    private val initRampVel = 0.28
+    private val lastRampVel = 0.5
+    private val lastBallTimer: Timing.Timer = Timing.Timer(80, java.util.concurrent.TimeUnit.MILLISECONDS)
+    private var lastBallBool: Boolean = false
+    private var blockerOpen: Boolean = false
     private lateinit var refPose: Pose
     private var distance: Double = 0.0
     var power: Double = 0.0
@@ -39,9 +41,16 @@ class FiringSS(
 
     fun letGo(): Command {
         return sequential(
-            Commands.instant { robot.pollenBS.set(servoGo) },
+            Commands.instant {
+                robot.pollenBS.set(servoGo)
+                lastBallTimer.start()
+                blockerOpen = true
+            },
             Commands.waitMs(500.0), // Was 1000
-            Commands.instant { robot.pollenBS.set(servoBlock) },
+            Commands.instant {
+                robot.pollenBS.set(servoBlock)
+                blockerOpen = false
+            },
             Commands.instant { StateUtil.isFiring = false },
         ).requiring(robot.pollenBS)
     }
@@ -120,22 +129,8 @@ class FiringSS(
                 distance = robot.follower.pose().distance(refPose)
                 this.power = robot.fireTab.get(distance)
                 this.hoodAngle = robot.fireHoodTab.get(distance)
-                this.pidfVelocity = if (StateUtil.isFiring) {
-                    lastBallTimer.start()
-                    if (lastBallTimer.done()) robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(this.power + lastRampVel))
-                    else robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(this.power))
-                } else {
-                    robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(this.power - initRampVel))
-                }
-            } else {
-                this.pidfVelocity = if (StateUtil.isFiring) {
-                    lastBallTimer.start()
-                    if (lastBallTimer.done()) robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(this.power + lastRampVel))
-                    else robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(this.power))
-                } else {
-                    robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(this.power - initRampVel))
-                }
             }
+            this.pidfVelocity = robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(targetPower()))
             robot.hoodDS.set(this.hoodAngle)
             robot.fireM.set(this.pidfVelocity)
         }
@@ -146,6 +141,12 @@ class FiringSS(
     fun getHalf(): Robot.FieldHalf = this.fieldHalf
 
     fun getVelocity(): Double = this.currentVel
+
+    private fun targetPower(): Double = when {
+        !StateUtil.isFiring -> this.power - this.initRampVel
+        blockerOpen && lastBallTimer.done() -> this.power + this.lastRampVel
+        else -> this.power
+    }
 
     fun reset() {
         robot.pollenBS.set(this.servoBlock)

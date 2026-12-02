@@ -109,7 +109,7 @@ class Robot(
         fireTab.apply {
             add(27.5, 0.75)
             add(40.0, 0.76)
-            add(45.0, 0.75)
+            add(45.0, 0.77)
             add(47.9, 0.79)
             add(56.68, 0.8)
             add(99.85, 0.8)
@@ -119,7 +119,7 @@ class Robot(
         fireHoodTab.apply {
             add(27.5, 0.0)
             add(40.0, 0.07)
-            add(45.0, 0.14)
+            add(45.0, 0.1)
             add(47.9, 0.16)
             add(56.68, 0.165)
             add(95.85, 0.16)
