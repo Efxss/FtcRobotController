@@ -17,7 +17,7 @@ open class OneFire(override val alliance: Robot.Alliance) : AutoOpMode() {
     lateinit var topCellStartWall: Pose
     override fun onInit() {
         if (alliance == Robot.Alliance.BLUE) {
-            robot.p = PoseFactory.degrees().mirrorX(71.0).mirrorY(70.75)
+            robot.p = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75)
         }
         topCellStartWall = robot.p.of(62.5, 133.5, 90.0)
         robot.follower.setPose(topCellStartWall)

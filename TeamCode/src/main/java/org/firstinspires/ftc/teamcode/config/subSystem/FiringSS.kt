@@ -75,7 +75,8 @@ class FiringSS(
             fun turn(): Command = Commands.lazy {
                 val cur = robot.follower.pose()
                 val heading = MathUtil.cellRadian(cur, this.fieldHalf, this.alliance, this.robot)
-                val target = Pose(cur.x() + 0.1, cur.y(), heading)
+                //val target = Pose(cur.x() + 0.1, cur.y(), heading)
+                val target = Pose(cur.x() + 0.0001, cur.y(), heading)
                 PedroCommands.follow(
                     robot.follower,
                     Paths.line(cur, target).constant(target)
@@ -131,7 +132,7 @@ class FiringSS(
                 this.power = robot.fireTab.get(distance) - ((robot.getVolts() - voltRef) / 20)
                 this.power.coerceIn(0.0, 1.0)
                 this.hoodAngle = robot.fireHoodTab.get(distance) - ((robot.getVolts() - voltRef) / 20)
-                this.hoodAngle.coerceIn(0.01, 1.0)
+                this.hoodAngle.coerceIn(0.0, 1.0)
             }
             this.pidfVelocity = robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(targetPower()))
             robot.hoodDS.set(this.hoodAngle)

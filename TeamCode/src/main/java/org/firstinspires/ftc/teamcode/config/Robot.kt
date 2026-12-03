@@ -108,9 +108,7 @@ class Robot(
 
     // Objects, Classes and Functions
 
-    fun getVolts(): Double {
-        return this.voltageSensor.voltage
-    }
+    fun getVolts(): Double = this.voltageSensor.voltage
 
     fun genTab() {
         // Flywheel Power
