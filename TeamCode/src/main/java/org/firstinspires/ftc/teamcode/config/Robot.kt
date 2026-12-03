@@ -11,6 +11,7 @@ import com.pedropathing.math.Pose
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.qualcomm.robotcore.hardware.PwmControl
+import com.qualcomm.robotcore.hardware.VoltageSensor
 import com.seattlesolvers.solverslib.controller.PIDFController
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx
@@ -73,7 +74,9 @@ class Robot(
     // Hardware
 
     val led by lazy { LED(hardwareMap) }
+    val voltageSensor by lazy {  hardwareMap.voltageSensor.iterator().next() as VoltageSensor }
     val pnpt by lazy { hardwareMap["pnpt"] as GoBildaPinpointDriver } // Control Hub I2C 2
+
     // Intake
 
     var intakeMCT: Double = 0.1
@@ -104,6 +107,11 @@ class Robot(
     val fireHoodTab = InterpLUT()
 
     // Objects, Classes and Functions
+
+    fun getVolts(): Double {
+        return this.voltageSensor.voltage
+    }
+
     fun genTab() {
         // Flywheel Power
         fireTab.apply {

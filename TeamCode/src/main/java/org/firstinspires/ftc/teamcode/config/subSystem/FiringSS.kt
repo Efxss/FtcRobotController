@@ -27,15 +27,16 @@ class FiringSS(
     private var fieldHalf: Robot.FieldHalf = Robot.FieldHalf.TOP
     private var currentVel: Double = 0.0
     private var pidfVelocity: Double = 0.0
+    private val voltRef: Double = 13.5
     private val servoBlock: Double = 0.18
     private val servoGo: Double = 0.42
     private val initRampVel = 0.28
     private val lastRampVel = 0.5
     private val lastBallTimer: Timing.Timer = Timing.Timer(80, java.util.concurrent.TimeUnit.MILLISECONDS)
+    private var distance: Double = 0.0
     private var lastBallBool: Boolean = false
     private var blockerOpen: Boolean = false
     private lateinit var refPose: Pose
-    private var distance: Double = 0.0
     var power: Double = 0.0
     var hoodAngle: Double = 0.0
 
@@ -127,8 +128,10 @@ class FiringSS(
                     }
                 }
                 distance = robot.follower.pose().distance(refPose)
-                this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
-                this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
+                this.power = robot.fireTab.get(distance) - ((robot.getVolts() - voltRef) / 20)
+                this.power.coerceIn(0.0, 1.0)
+                this.hoodAngle = robot.fireHoodTab.get(distance) - ((robot.getVolts() - voltRef) / 20)
+                this.hoodAngle.coerceIn(0.01, 1.0)
             }
             this.pidfVelocity = robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(targetPower()))
             robot.hoodDS.set(this.hoodAngle)
