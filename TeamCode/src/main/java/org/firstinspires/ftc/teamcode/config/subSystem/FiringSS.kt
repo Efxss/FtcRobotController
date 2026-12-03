@@ -127,8 +127,8 @@ class FiringSS(
                     }
                 }
                 distance = robot.follower.pose().distance(refPose)
-                this.power = robot.fireTab.get(distance)
-                this.hoodAngle = robot.fireHoodTab.get(distance)
+                this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
+                this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
             }
             this.pidfVelocity = robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(targetPower()))
             robot.hoodDS.set(this.hoodAngle)

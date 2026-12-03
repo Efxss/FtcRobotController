@@ -107,22 +107,40 @@ class Robot(
     fun genTab() {
         // Flywheel Power
         fireTab.apply {
-            add(27.5, 0.75)
-            add(40.0, 0.76)
-            add(45.0, 0.77)
-            add(47.9, 0.79)
-            add(56.68, 0.8)
-            add(99.85, 0.8)
+            add(32.0, 0.73)
+            add(36.0, 0.75)
+            add(45.0, 0.78)
+            add(49.0, 0.79)
+            add(54.0, 0.81)
         }.createLUT()
 
         // Hood Angle
         fireHoodTab.apply {
-            add(27.5, 0.0)
-            add(40.0, 0.07)
-            add(45.0, 0.1)
-            add(47.9, 0.16)
-            add(56.68, 0.165)
-            add(95.85, 0.16)
+            add(32.0, 0.0)
+            add(36.0, 0.01)
+            add(45.0, 0.07)
+            add(49.0, 0.105)
+            add(54.0, 0.108)
         }.createLUT()
+        // OLD
+        // Flywheel Power
+        //fireTab.apply {
+        //    add(27.5, 0.75)
+        //    add(40.0, 0.76)
+        //    add(45.0, 0.78)
+        //    add(47.9, 0.79)
+        //    add(56.68, 0.8)
+        //    add(99.85, 0.8)
+        //}.createLUT()
+
+        //// Hood Angle
+        //fireHoodTab.apply {
+        //    add(27.5, 0.0)
+        //    add(40.0, 0.07)
+        //    add(45.0, 0.07)
+        //    add(47.9, 0.16)
+        //    add(56.68, 0.165)
+        //    add(95.85, 0.16)
+        //}.createLUT()
     }
 }

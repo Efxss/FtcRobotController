@@ -108,7 +108,7 @@ abstract class AutoOpMode : OpMode() {
         robot.follower.update()
 
         //Show and update debug
-        debugUtil.showAllDebugAuto(robot.follower, alliance, runtime)
+        debugUtil.showAllDebugAuto(robot.follower, alliance, runtime, robot)
         debugUtil.update(telemetry)
         onLoop()
     }

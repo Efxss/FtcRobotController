@@ -18,7 +18,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
     lateinit var bottomCellStartWall: Pose
     override fun onInit() {
         if (alliance == Robot.Alliance.BLUE) {
-            robot.p = PoseFactory.degrees().mirrorX(71.0).mirrorY(70.75)
+            robot.p = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75)
         }
         bottomCellStartWall = robot.p.of(31.0, 9.0, 90.0)
         robot.follower.setPose(bottomCellStartWall)
@@ -38,7 +38,11 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val bottomSpikeOutSegment1Start = robot.p.of(9.0, 20.0, 45.0)
         val bottomSpikeOutSegment1End = robot.p.of(9.0, 20.0, 270.0)
         val bottomSpikeOutSegment2Heading = robot.p.of(9.0, 20.0, 270.0)
-        val bottomSpike = robot.p.of(9.0, 10.5, 270.0)
+        val bottomSpike = if (alliance == Robot.Alliance.RED) {
+            robot.p.of(9.0, 10.5, 270.0)
+        } else {
+            robot.p.of(9.0, 10.5 - 1.5, 270.0)
+        }
         val bottomSpikeStrafeOut = robot.p.of(15.0, 10.5, 270.0)
         val bottomSpikeScore = robot.p.of(34.0233, 119.27, 270.0)
 
@@ -106,10 +110,11 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
             PedroCommands.follow(robot.follower, bottomCellPullOut()),
             Commands.waitMs(75.0),
             firingSS.execFiring(),
-            Commands.waitMs(7500.0),
+            //Commands.waitMs(7500.0),
             PedroCommands.follow(robot.follower, bottomSpikeOut()),
             PedroCommands.follow(robot.follower, bottomSpike()
-                .with(Constants.foresightConfig.maxPathSpeed.at(0.4))),
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
+                .with(Constants.foresightConfig.timeoutConstraint.at(3.0))),
             Groups.sequential(
                 PedroCommands.follow(robot.follower, bottomSpikeRepeatOut()
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.4))

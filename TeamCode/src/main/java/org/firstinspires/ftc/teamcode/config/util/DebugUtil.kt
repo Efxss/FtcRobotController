@@ -13,7 +13,8 @@ class DebugUtil(
     fun showAllDebugAuto(
         follower: Follower,
         alliance: Robot.Alliance,
-        runtime: Double
+        runtime: Double,
+        robot: Robot
     ) {
         panels?.apply {
             addLine("=== PedroPathing ===")
@@ -22,6 +23,10 @@ class DebugUtil(
             addData("Follower Heading", Math.toDegrees(follower.pose().heading()))
             addData("Follower Distance Remaining", follower.remainingDistance())
             addData("Follower IsBusy", follower.isBusy)
+            addData("Dist To Bottom Red Cell", follower.pose().distance(robot.bottomRedRefPose))
+            addData("Dist To Top Red Cell", follower.pose().distance(robot.topRedRefPose))
+            addData("Dist To Bottom Blue Cell", follower.pose().distance(robot.bottomBlueRefPose))
+            addData("Dist To Top Blue Cell", follower.pose().distance(robot.topBlueRefPose))
             addLine("")
             addLine("=== OpMode ===")
             addData("runtime", runtime)

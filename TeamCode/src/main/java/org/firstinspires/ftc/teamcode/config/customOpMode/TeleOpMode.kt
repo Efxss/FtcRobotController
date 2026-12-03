@@ -103,11 +103,10 @@ abstract class TeleOpMode : OpMode() {
     final override fun start() {
         resetRuntime()
         resetPose = when (alliance) {
-            //Robot.Alliance.BLUE -> { Pose(83.61, 8.6, Math.toRadians(90.0)) } // Flower
             //Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
-            Robot.Alliance.BLUE -> { Pose(31.362778070404776, 14.482445904589074, Math.toRadians(55.69076702039937)) }
-            Robot.Alliance.RED -> { Pose(33.2297545906127, 15.601650448296015, Math.toRadians(56.80984570458177)) }
             //Robot.Alliance.RED -> { Pose(132.3, 132.4, Math.toRadians(90.0)) }
+            Robot.Alliance.RED -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
+            Robot.Alliance.BLUE -> { Pose(132.3, 132.4, Math.toRadians(90.0)) }
         }
         Scheduler.schedule(intakeSS.runIntake())
         Scheduler.schedule(firingSS.calcHalf())
@@ -140,12 +139,20 @@ abstract class TeleOpMode : OpMode() {
             }
             Robot.Alliance.RED -> {
                 dp = ManualDrive.fieldCentric(
-                    -gamepad1.left_stick_y.toDouble(),
-                    -gamepad1.left_stick_x.toDouble(),
+                    gamepad1.left_stick_y.toDouble(),
+                    gamepad1.left_stick_x.toDouble(),
                     -gamepad1.right_stick_x.toDouble(),
                     robot.follower.pose().heading()
                 )
             }
+            //Robot.Alliance.RED -> {
+            //    dp = ManualDrive.fieldCentric(
+            //        -gamepad1.left_stick_y.toDouble(),
+            //        -gamepad1.left_stick_x.toDouble(),
+            //        -gamepad1.right_stick_x.toDouble(),
+            //        robot.follower.pose().heading()
+            //    )
+            //}
         }
 
         if (gamepad1.leftBumperWasPressed()) { intakeSS.reverseIntake(true) }
