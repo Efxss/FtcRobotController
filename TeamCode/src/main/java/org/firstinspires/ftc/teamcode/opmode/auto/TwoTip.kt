@@ -41,7 +41,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val bottomSpike = if (alliance == Robot.Alliance.RED) {
             robot.p.of(9.0, 10.5, 270.0)
         } else {
-            robot.p.of(9.0, 10.5 - 1.5, 270.0)
+            robot.p.of(9.0 - 1.5, 10.5 + 0.5, 270.0)
         }
         val bottomSpikeStrafeOut = robot.p.of(15.0, 10.5, 270.0)
         val bottomSpikeScore = robot.p.of(34.0233, 119.27, 270.0)
@@ -65,7 +65,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val bottomFlowerScoreSegment1End = robot.p.of(37.6167, 122.6025, 270.0)
         val bottomFlowerScoreSegment2Heading = robot.p.of(37.6167, 122.6025, 270.0)
 
-        val loadingZone = robot.p.of(17.142, 87.4495, 0.0)
+        val loadingZone = robot.p.of(13.6883, 89.4902, 0.0)
 
         fun bottomCellPullOut(): Path = Paths.line(bottomCellStartWall, bottomCellPullOut).constant(bottomCellPullOut)
 
@@ -106,11 +106,10 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         fun loadingZone(): Path = Paths.line(bottomFlowerScore, loadingZone).constant(loadingZone)
 
         return Groups.sequential(
-            Commands.instant { intakeSS.speed = robot.intakeFull },
+            Commands.instant { intakeSS.speed = robot.intakeFull; Constants.foresightConfig.maxPathSpeed.at(1.0) },
             PedroCommands.follow(robot.follower, bottomCellPullOut()),
             Commands.waitMs(75.0),
             firingSS.execFiring(),
-            //Commands.waitMs(7500.0),
             PedroCommands.follow(robot.follower, bottomSpikeOut()),
             PedroCommands.follow(robot.follower, bottomSpike()
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.4))

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-01T16:43:44.291Z",
+  "timestamp": "2026-12-03T23:44:48.511Z",
   "startPoint": {
     "x": 31,
     "y": 9,
@@ -438,8 +438,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 17.141981521105958,
-        "y": 87.44945604596712
+        "x": 13.688343965471693,
+        "y": 89.49020348875491
       },
       "controlPoints": [],
       "heading": {
@@ -681,8 +681,6 @@
     "kFriction": 0.1,
     "rLength": 17.5,
     "rWidth": 17.5,
-    "drivetrainOffsetX": 0,
-    "drivetrainOffsetY": 0,
     "safetyMargin": 1,
     "maxAcceleration": 50,
     "maxDeceleration": 50

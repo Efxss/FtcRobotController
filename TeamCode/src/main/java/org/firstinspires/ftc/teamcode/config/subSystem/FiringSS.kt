@@ -27,7 +27,7 @@ class FiringSS(
     private var fieldHalf: Robot.FieldHalf = Robot.FieldHalf.TOP
     private var currentVel: Double = 0.0
     private var pidfVelocity: Double = 0.0
-    private val voltRef: Double = 13.5
+    private val voltRef: Double = 10.0
     private val servoBlock: Double = 0.18
     private val servoGo: Double = 0.42
     private val initRampVel = 0.28
@@ -86,7 +86,6 @@ class FiringSS(
         }
         return if (autoTurn) {
             sequential(
-                //robot.led.flash(3, Robot.LEDColor.GREEN),
                 Commands.instant { StateUtil.isFiring = true },
                 Commands.instant {
                     if (StateUtil.isIntakeFull) { intakeSS.speed = robot.intakeFireFull } else {
@@ -100,7 +99,6 @@ class FiringSS(
             )
         } else {
             sequential(
-                //robot.led.flash(3, Robot.LEDColor.GREEN),
                 Commands.instant { StateUtil.isFiring = true },
                 Commands.instant {
                     if (StateUtil.isIntakeFull) { intakeSS.speed = robot.intakeFireFull } else {
@@ -129,14 +127,12 @@ class FiringSS(
                     }
                 }
                 distance = robot.follower.pose().distance(refPose)
-                this.power = robot.fireTab.get(distance) - ((robot.getVolts() - voltRef) / 20)
-                this.power.coerceIn(0.0, 1.0)
-                this.hoodAngle = robot.fireHoodTab.get(distance) - ((robot.getVolts() - voltRef) / 20)
-                this.hoodAngle.coerceIn(0.0, 1.0)
+                this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
+                this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
             }
             this.pidfVelocity = robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(targetPower()))
             robot.hoodDS.set(this.hoodAngle)
-            robot.fireM.set(this.pidfVelocity)
+            robot.fireM.set(this.pidfVelocity.coerceIn(-1.0, 1.0))
         }
     }
 
@@ -150,6 +146,11 @@ class FiringSS(
         !StateUtil.isFiring -> this.power - this.initRampVel
         blockerOpen && lastBallTimer.done() -> this.power + this.lastRampVel
         else -> this.power
+    }
+
+    private fun voltComp(output: Double): Double {
+        val volts = robot.getVolts()
+        return (output * (voltRef / volts)).coerceIn(-1.0, 1.0)
     }
 
     fun reset() {

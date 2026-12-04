@@ -29,6 +29,7 @@ class DebugUtil(
             addData("Dist To Top Blue Cell", follower.pose().distance(robot.topBlueRefPose))
             addLine("")
             addLine("=== OpMode ===")
+            addData("Volts", robot.getVolts())
             addData("runtime", runtime)
             addData("Alliance", alliance.name)
         }
