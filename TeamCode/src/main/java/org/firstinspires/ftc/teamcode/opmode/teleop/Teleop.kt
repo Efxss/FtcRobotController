@@ -10,23 +10,29 @@ import org.firstinspires.ftc.teamcode.config.util.StateUtil
 @TeleOp
 class Teleop : TeleOpMode() {
     companion object {
-        //@JvmField
-        //@Sorter(sort = 0)
-        //var fkp: Double = 0.04
-        //@JvmField
-        //@Sorter(sort = 1)
-        //var fki: Double = 0.0
-        //@JvmField
-        //@Sorter(sort = 2)
-        //var fkd: Double = 0.0004
-        //@JvmField
-        //@Sorter(sort = 3)
-        //var fkf: Double = 0.0004
         @JvmField
         @Sorter(sort = 0)
-        var privateHoodAngle: Double = 0.1
+        var fkp: Double = 0.04
         @JvmField
         @Sorter(sort = 1)
+        var fki: Double = 0.0
+        @JvmField
+        @Sorter(sort = 2)
+        var fkd: Double = 0.0004
+        @JvmField
+        @Sorter(sort = 3)
+        var fks: Double = 0.0
+        @JvmField
+        @Sorter(sort = 4)
+        var fkv: Double = 0.0
+        @JvmField
+        @Sorter(sort = 5)
+        var fka: Double = 0.0
+        @JvmField
+        @Sorter(sort = 6)
+        var privateHoodAngle: Double = 0.1
+        @JvmField
+        @Sorter(sort = 7)
         var privateWheelPower: Double = 0.78
     }
     //override val alliance = Robot.Alliance.RED
@@ -46,7 +52,8 @@ class Teleop : TeleOpMode() {
         }
         //firingSS.hoodAngle = privateHoodAngle
         //firingSS.power = privateWheelPower
-        //robot.fireMPIDF.setPIDF(fkp, fki, fkd, fkf)
+        robot.fireM.setVeloCoefficients(fkp, fki, fkd)
+        robot.fireM.setFeedforwardCoefficients(fks, fkv, fka)
         robot.follower.update()
         elapsedTime.reset()
     }

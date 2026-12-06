@@ -22,7 +22,9 @@ class FiringSS(
 ) {
     init {
         robot.fireM.inverted = true
-        robot.fireM.setRunMode(Motor.RunMode.RawPower)
+        robot.fireM.setRunMode(Motor.RunMode.VelocityControl)
+        //robot.fireM.setVeloCoefficients(0.04, 0.0, 0.0004)
+        //robot.fireM.setFeedforwardCoefficients(0.04, 0.0, 0.0004)
     }
     private var fieldHalf: Robot.FieldHalf = Robot.FieldHalf.TOP
     private var currentVel: Double = 0.0
@@ -130,9 +132,8 @@ class FiringSS(
                 this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
                 this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
             }
-            this.pidfVelocity = robot.fireMPIDF.calculate(this.currentVel, MathUtil.pidfPower(targetPower()))
             robot.hoodDS.set(this.hoodAngle)
-            robot.fireM.set(this.pidfVelocity.coerceIn(-1.0, 1.0))
+            robot.fireM.set(this.power.coerceIn(-1.0, 1.0))
         }
     }
 
