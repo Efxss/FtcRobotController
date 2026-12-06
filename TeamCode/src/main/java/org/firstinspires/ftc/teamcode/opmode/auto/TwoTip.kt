@@ -39,18 +39,18 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val bottomSpikeOutSegment1End = robot.p.of(9.0, 20.0, 270.0)
         val bottomSpikeOutSegment2Heading = robot.p.of(9.0, 20.0, 270.0)
         val bottomSpike = if (alliance == Robot.Alliance.RED) {
-            robot.p.of(9.0, 10.5, 270.0)
+            robot.p.of(8.7, 10.6, 270.0)
         } else {
-            robot.p.of(9.0 - 1.5, 10.5 + 0.5, 270.0)
+            robot.p.of(8.7 - 1.5, 10.6 + 0.1, 270.0)
         }
         val bottomSpikeStrafeOut = robot.p.of(15.0, 10.5, 270.0)
         val bottomSpikeScore = robot.p.of(34.0233, 119.27, 270.0)
 
         val topFlowerOut = robot.p.of(46.4, 120.0, 90.0)
-        val topFlower = robot.p.of(46.4, 127.3, 90.0)
+        val topFlower = robot.p.of(46.4, 127.1, 90.0)
         val topFlowerIn = robot.p.of(46.4, 125.5, 90.0)
 
-        val topFlowerScore = robot.p.of(46.6, 121.0, -80.0)
+        val topFlowerScore = robot.p.of(46.6, 121.25, -80.0)
         val topFlowerScoreSegment1Start = robot.p.of(46.6, 121.0, 90.0)
         val topFlowerScoreSegment1End = robot.p.of(46.6, 121.0, -80.0)
         val topFlowerScoreSegment2Heading = robot.p.of(46.6, 121.0, -80.0)
@@ -58,7 +58,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val bottomFlowerOut = robot.p.of(28.0, 46.0, 180.0)
         val bottomFlowerOutControl1 = robot.p.of(22.972, 80.6709, 0.0)
         val bottomFlowerIn: Pose = robot.p.of(16.2, 46.0, 180.0)
-        val bottomFlower = robot.p.of(13.25, 46.0, 180.0)
+        val bottomFlower = robot.p.of(13.0, 46.0, 180.0)
 
         val bottomFlowerScore = robot.p.of(37.6167, 122.6025, -90.0)
         val bottomFlowerScoreSegment1Start = robot.p.of(37.6167, 122.6025, 180.0)
@@ -136,7 +136,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
             ),
             PedroCommands.follow(robot.follower, topFlower()
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.7))),
-            Commands.waitMs(1000.0),
+            Commands.waitMs(1200.0),
             Groups.sequential(
                 PedroCommands.follow(robot.follower, topFlowerRepeatOut()
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
@@ -167,7 +167,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
             PedroCommands.follow(robot.follower, bottomFlower()
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
             ),
-            Commands.waitMs(700.0),
+            Commands.waitMs(900.0),
             Groups.sequential(
                 PedroCommands.follow(robot.follower, bottomFlowerRepeatOut()
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
