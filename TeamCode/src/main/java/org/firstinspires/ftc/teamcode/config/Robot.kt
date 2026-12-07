@@ -19,6 +19,7 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorGroup
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx
 import com.seattlesolvers.solverslib.util.InterpLUT
 import org.firstinspires.ftc.teamcode.config.pedroPathing.Constants
+import org.firstinspires.ftc.teamcode.config.subSystem.TurretSS
 
 class Robot(
     private val hardwareMap: HardwareMap,
@@ -94,6 +95,10 @@ class Robot(
     val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx } // CH Servo 2
     val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.1) as ServoEx } // CH Servo 0
     var fireMPIDF = PIDFController(0.04, 0.0, 0.0004, 0.0004)
+
+    // Turret
+    val turretM by lazy { MotorEx(hardwareMap, "turret", Motor.GoBILDA.RPM_312).setCachingTolerance(0.001) as MotorEx }
+    val turret by lazy { TurretSS(this) }
 
     // Flower DeScorer
     val flowerDS by lazy { ServoEx(hardwareMap,"fds").setCachingTolerance(0.3) as ServoEx }  // CH Servo 1

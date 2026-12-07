@@ -128,6 +128,7 @@ class FiringSS(
                         Robot.FieldHalf.BOTTOM -> robot.bottomRedRefPose
                     }
                 }
+                //robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).toInt())
                 distance = robot.follower.pose().distance(refPose)
                 this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
                 this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
