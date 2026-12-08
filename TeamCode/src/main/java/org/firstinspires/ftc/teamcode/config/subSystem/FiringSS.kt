@@ -10,7 +10,6 @@ import com.pedropathing.math.Pose
 import com.qualcomm.robotcore.util.ElapsedTime
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import com.seattlesolvers.solverslib.util.MathUtils
-import com.seattlesolvers.solverslib.util.Timing
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.util.MathUtil
 import org.firstinspires.ftc.teamcode.config.util.StateUtil
@@ -30,9 +29,7 @@ class FiringSS(
     private var currentVel: Double = 0.0
     private val servoBlock: Double = 0.18
     private val servoGo: Double = 0.42
-    private val lastBallTimer: Timing.Timer = Timing.Timer(80, java.util.concurrent.TimeUnit.MILLISECONDS)
     private var distance: Double = 0.0
-    private var lastBallBool: Boolean = false
     private var blockerOpen: Boolean = false
     private var volts: Double = 12.5
     private val voltTimer = ElapsedTime()
@@ -62,10 +59,9 @@ class FiringSS(
                 velAtFire = currentVel
                 volleyMinVel = currentVel
                 firstBallGone = false
-                lastBallTimer.start()
                 blockerOpen = true
             },
-            Commands.waitMs(500.0), // Was 1000
+            Commands.waitMs(300.0), // Was 500
             Commands.instant {
                 robot.pollenBS.set(servoBlock)
                 blockerOpen = false
@@ -93,7 +89,6 @@ class FiringSS(
             fun turn(): Command = Commands.lazy {
                 val cur = robot.follower.pose()
                 val heading = MathUtil.cellRadian(cur, this.fieldHalf, this.alliance, this.robot)
-                //val target = Pose(cur.x() + 0.1, cur.y(), heading)
                 val target = Pose(cur.x() + 0.0001, cur.y(), heading)
                 PedroCommands.follow(
                     robot.follower,
@@ -112,7 +107,6 @@ class FiringSS(
                 },
                 turnFun(),
                 letGo(),
-                Commands.waitMs(150.0),
                 Commands.instant { intakeSS.speed = robot.intakeDef },
             )
         } else {
@@ -124,7 +118,6 @@ class FiringSS(
                     }
                 },
                 letGo(),
-                Commands.waitMs(150.0),
                 Commands.instant { intakeSS.speed = robot.intakeDef },
             )
         }

@@ -76,7 +76,7 @@ class Robot(
 
     val led by lazy { LED(hardwareMap) }
     val voltageSensor by lazy {  hardwareMap.voltageSensor.iterator().next() as VoltageSensor }
-    val pnpt by lazy { hardwareMap["pnpt"] as GoBildaPinpointDriver } // Control Hub I2C 2
+    val pnpt by lazy { hardwareMap["pnpt"] as GoBildaPinpointDriver } // CH I2C 2
 
     // Intake
 
@@ -88,6 +88,7 @@ class Robot(
     val intakeM1 by lazy { MotorEx(hardwareMap,"intake1",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; // CH Motor 0
     val intakeM2 by lazy { MotorEx(hardwareMap,"intake2",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; // CH Motor 0
     val intakeMG by lazy { MotorGroup(intakeM1, intakeM2) }
+    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE) as MotorEx } // CH Motor 1 maybe
     var intakeMPIDF = PIDFController(0.0005, 0.0, 0.000, 0.00035)
 
     // Shooter
