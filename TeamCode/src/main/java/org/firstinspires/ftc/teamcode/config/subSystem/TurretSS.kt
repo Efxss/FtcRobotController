@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.config.subSystem
 
 import com.seattlesolvers.solverslib.hardware.motors.Motor
+import com.seattlesolvers.solverslib.util.MathUtils
 import org.firstinspires.ftc.teamcode.config.Robot
+import kotlin.math.roundToInt
 
 class TurretSS(
     private val robot: Robot
@@ -15,24 +17,27 @@ class TurretSS(
     private val minDeg: Int = -180
     private val maxDeg: Int = 180
     val currentDeg: Int
-        get() = robot.turretM.currentPosition / (8192 / 360 * 2.75).toInt()
+        get() = robot.turretM.currentPosition / (8192 / 360 * 2.75).roundToInt()
     var targetDeg: Int = 0
         set(value) { field = value.coerceIn(minDeg, maxDeg) }
+    private var rawDeg: Double = 0.0
 
     /**
      * Runs the turret to a target Degree
      */
     fun calcTurret(deg: Int) {
-        this.targetDeg = (deg - robot.follower.pose().heading().toInt())
-        robot.fireM.setTargetPosition(degToTick(targetDeg))
-        while (!robot.turretM.atTargetPosition()) {
+        this.rawDeg = deg - Math.toDegrees(robot.follower.pose().heading())
+        this.targetDeg = MathUtils.normalizeDegrees(this.rawDeg, false).roundToInt()
+        robot.turretM.setTargetPosition(degToTick(targetDeg))
+        if (!robot.turretM.atTargetPosition()) {
             robot.turretM.set(0.1)
+        } else {
+            robot.turretM.set(0.0)
         }
-        robot.turretM.set(0.0)
     }
 
     fun degToTick(deg: Int): Int {
-        return deg * (8192 / 360 * 2.75).toInt()
+        return deg * (8192 / 360 * 2.75).roundToInt()
     }
 
     fun reset() {

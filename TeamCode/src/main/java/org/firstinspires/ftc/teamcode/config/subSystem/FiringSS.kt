@@ -34,6 +34,8 @@ class FiringSS(
     private var volts: Double = 12.5
     private val voltTimer = ElapsedTime()
     private var firstBallGone: Boolean = false
+    private var boost: Double = 0.0
+    private var comp: Double = 0.0
     private lateinit var refPose: Pose
     var kP: Double = 1.0
     var kI: Double = 0.0
@@ -124,33 +126,37 @@ class FiringSS(
     }
 
     fun calcFiring(autoCalc: Boolean = true): Command {
-        return Commands.infinite {
-            this.currentVel = robot.fireM.correctedVelocity
-            if (blockerOpen) {
-                volleyMinVel = volleyMinVel.coerceAtMost(this.currentVel)
-                if (targetVel() - this.currentVel > shotDropThreshold) firstBallGone = true
-            }
-            if (autoCalc) {
-                refPose = when (alliance) {
-                    Robot.Alliance.BLUE -> when (this.fieldHalf) {
-                        Robot.FieldHalf.TOP -> robot.topBlueRefPose
-                        Robot.FieldHalf.BOTTOM -> robot.bottomBlueRefPose
-                    }
-                    Robot.Alliance.RED -> when (this.fieldHalf) {
-                        Robot.FieldHalf.TOP -> robot.topRedRefPose
-                        Robot.FieldHalf.BOTTOM -> robot.bottomRedRefPose
-                    }
+        return Groups.parallel(
+            Commands.infinite {
+                this.currentVel = robot.fireM.correctedVelocity
+                if (blockerOpen) {
+                    volleyMinVel = volleyMinVel.coerceAtMost(this.currentVel)
+                    if (targetVel() - this.currentVel > shotDropThreshold) firstBallGone = true
                 }
-                //robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).toInt())
-                distance = robot.follower.pose().distance(refPose)
-                this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
-                this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
+                if (autoCalc) {
+                    refPose = when (alliance) {
+                        Robot.Alliance.BLUE -> when (this.fieldHalf) {
+                            Robot.FieldHalf.TOP -> robot.topBlueRefPose
+                            Robot.FieldHalf.BOTTOM -> robot.bottomBlueRefPose
+                        }
+                        Robot.Alliance.RED -> when (this.fieldHalf) {
+                            Robot.FieldHalf.TOP -> robot.topRedRefPose
+                            Robot.FieldHalf.BOTTOM -> robot.bottomRedRefPose
+                        }
+                    }
+                    distance = robot.follower.pose().distance(refPose)
+                    this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
+                    this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
+                }
+                robot.hoodDS.set(this.hoodAngle)
+                applyGains()
+                this.boost = if (blockerOpen && firstBallGone) volleyBoost else 0.0
+                robot.fireM.set(this.power + boost)
+            },
+            Commands.infinite {
+                //robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
             }
-            robot.hoodDS.set(this.hoodAngle)
-            applyGains()
-            val boost = if (blockerOpen && firstBallGone) volleyBoost else 0.0
-            robot.fireM.set(this.power + boost)
-        }
+        )
     }
 
     fun calcHalf(): Command = Commands.infinite { fieldHalf = if (robot.follower.pose().y() >= 72) Robot.FieldHalf.TOP else Robot.FieldHalf.BOTTOM }
@@ -170,7 +176,7 @@ class FiringSS(
             this.volts = robot.getVolts().coerceAtLeast(8.0)
             this.voltTimer.reset()
         }
-        val comp = if (useVoltComp) voltRef / volts else 1.0
+        this.comp = if (useVoltComp) voltRef / volts else 1.0
         robot.fireM.setVeloCoefficients(kP, kI, kD)
         robot.fireM.setFeedforwardCoefficients(kS * comp, kV * comp)
     }
