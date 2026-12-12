@@ -15,7 +15,6 @@ import com.qualcomm.robotcore.hardware.VoltageSensor
 import com.seattlesolvers.solverslib.controller.PIDFController
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx
-import com.seattlesolvers.solverslib.hardware.motors.MotorGroup
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx
 import com.seattlesolvers.solverslib.util.InterpLUT
 import org.firstinspires.ftc.teamcode.config.pedroPathing.Constants
@@ -85,10 +84,8 @@ class Robot(
     val intakeFireFull = 0.3
     val intakeFireNonFull = 0.6
     val intakeDef = 0.5
-    val intakeM1 by lazy { MotorEx(hardwareMap,"intake1",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; // CH Motor 0
-    val intakeM2 by lazy { MotorEx(hardwareMap,"intake2",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; // CH Motor 0
-    val intakeMG by lazy { MotorGroup(intakeM1, intakeM2) }
-    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE) as MotorEx } // CH Motor 1 maybe
+    val intakeM by lazy { MotorEx(hardwareMap,"intake1",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; // EXH Motor 0
+    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE) as MotorEx } // EXH Motor 1 maybe
     var intakeMPIDF = PIDFController(0.0005, 0.0, 0.000, 0.00035)
 
     // Shooter

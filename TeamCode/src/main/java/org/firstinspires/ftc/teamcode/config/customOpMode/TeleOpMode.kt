@@ -191,7 +191,8 @@ abstract class TeleOpMode : OpMode() {
             if (!firstFullTimer.done()) return
             if (!StateUtil.isFiring) {
                 if (intakeRate.atTime()) {
-                    intakeSS.speed = robot.intakeFull
+                    intakeSS.intakeSpeed = -robot.intakeDef
+                    intakeSS.transferSpeed = robot.intakeFull
                 }
             }
             robot.led.green()

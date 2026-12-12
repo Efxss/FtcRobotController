@@ -103,24 +103,24 @@ class FiringSS(
             sequential(
                 Commands.instant { StateUtil.isFiring = true },
                 Commands.instant {
-                    if (StateUtil.isIntakeFull) { intakeSS.speed = robot.intakeFireFull } else {
-                        intakeSS.speed = robot.intakeFireNonFull
+                    if (StateUtil.isIntakeFull) { intakeSS.transferSpeed = robot.intakeFireFull } else {
+                        intakeSS.transferSpeed = robot.intakeFireNonFull
                     }
                 },
                 turnFun(),
                 letGo(),
-                Commands.instant { intakeSS.speed = robot.intakeDef },
+                Commands.instant { intakeSS.transferSpeed = robot.intakeDef },
             )
         } else {
             sequential(
                 Commands.instant { StateUtil.isFiring = true },
                 Commands.instant {
-                    if (StateUtil.isIntakeFull) { intakeSS.speed = robot.intakeFireFull } else {
-                        intakeSS.speed = robot.intakeFireNonFull
+                    if (StateUtil.isIntakeFull) { intakeSS.transferSpeed = robot.intakeFireFull } else {
+                        intakeSS.transferSpeed = robot.intakeFireNonFull
                     }
                 },
                 letGo(),
-                Commands.instant { intakeSS.speed = robot.intakeDef },
+                Commands.instant { intakeSS.transferSpeed = robot.intakeDef },
             )
         }
     }

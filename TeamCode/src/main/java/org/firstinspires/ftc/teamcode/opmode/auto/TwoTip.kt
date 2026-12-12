@@ -106,7 +106,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         fun loadingZone(): Path = Paths.line(bottomFlowerScore, loadingZone).constant(loadingZone)
 
         return Groups.sequential(
-            Commands.instant { intakeSS.speed = robot.intakeFull; Constants.foresightConfig.maxPathSpeed.at(1.0) },
+            Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull; Constants.foresightConfig.maxPathSpeed.at(1.0) },
             PedroCommands.follow(robot.follower, bottomCellPullOut()),
             Commands.waitMs(75.0),
             firingSS.execFiring(),
@@ -126,7 +126,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                 PedroCommands.follow(robot.follower, bottomSpikeScore()),
                 Groups.sequential(
                     Commands.waitMs(400.0),
-                    Commands.instant { intakeSS.speed = robot.intakeFull }
+                    Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull }
                 )
             ),
             firingSS.execFiring(),
@@ -151,7 +151,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                     .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
                 ),
             ),
-            Commands.instant { intakeSS.speed = robot.intakeFull },
+            Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull },
             PedroCommands.follow(robot.follower, topFlowerScore()),
             Groups.parallel(
                 firingSS.execFiring(),
@@ -181,7 +181,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                 Groups.sequential(
                     Commands.waitMs(750.0),
                     flowerDSS.back(),
-                    Commands.instant { intakeSS.speed = robot.intakeFull }
+                    Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull }
                 ),
             ),
             Commands.waitMs(75.0),
