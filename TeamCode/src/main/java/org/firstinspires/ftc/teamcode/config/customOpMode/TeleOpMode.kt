@@ -103,13 +103,13 @@ abstract class TeleOpMode : OpMode() {
     final override fun start() {
         resetRuntime()
         resetPose = when (alliance) {
-            //Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
+            Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
             //Robot.Alliance.RED -> { Pose(132.3, 132.4, Math.toRadians(90.0)) }
-            Robot.Alliance.BLUE -> { Pose(55.5, 9.0, Math.toRadians(90.0)) } // Corner close alliance
+            //Robot.Alliance.BLUE -> { Pose(55.5, 9.0, Math.toRadians(90.0)) } // Corner close alliance
             //Robot.Alliance.RED -> { Pose(132.3, 132.3, Math.toRadians(270.0)) } // Corner close alliance
-            Robot.Alliance.RED -> { Pose(55.5, 9.0, Math.toRadians(90.0)) } // Corner close alliance
+            Robot.Alliance.RED -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner close alliance
         }
-        Scheduler.schedule(intakeSS.runIntake())
+        //Scheduler.schedule(intakeSS.runIntake())
         Scheduler.schedule(firingSS.calcHalf())
         robot.genTab()
         onStart()
@@ -151,15 +151,15 @@ abstract class TeleOpMode : OpMode() {
                 // TODO NEEDS TO BE - ON ALL STICKS THIS IS TEMP FOR TESTING
                 dp = if (gamepad1.right_trigger >= 0.1) {
                     ManualDrive.fieldCentric(
-                        -gamepad1.left_stick_y.toDouble() * 0.35,
-                        -gamepad1.left_stick_x.toDouble() * 0.35,
+                        gamepad1.left_stick_y.toDouble() * 0.35,
+                        gamepad1.left_stick_x.toDouble() * 0.35,
                         -gamepad1.right_stick_x.toDouble() * 0.35,
                         robot.follower.pose().heading()
                     )
                 } else {
                     ManualDrive.fieldCentric(
-                        -gamepad1.left_stick_y.toDouble(),
-                        -gamepad1.left_stick_x.toDouble(),
+                        gamepad1.left_stick_y.toDouble(),
+                        gamepad1.left_stick_x.toDouble(),
                         -gamepad1.right_stick_x.toDouble(),
                         robot.follower.pose().heading()
                     )
@@ -179,14 +179,14 @@ abstract class TeleOpMode : OpMode() {
         if (gamepad1.leftBumperWasReleased()) { intakeSS.reverseIntake(false) }
         if (gamepad1.rightBumperWasPressed()) { firingSS.execFiring().schedule() }
         if (gamepad1.crossWasPressed()) { robot.follower.setPose(resetPose) }
-        if (gamepad1.circleWasPressed()) { StateUtil.isIntakeFullOver = true }
+        if (gamepad1.circleWasPressed()) { StateUtil.isTransferFullOver = true }
         if (gamepad1.triangleWasReleased()) {
             when (flowerDB) {
                 0 -> { flowerDSS.down().schedule(); flowerDB = 1 }
                 1 -> { flowerDSS.back().schedule(); flowerDB = 0 }
             }
         }
-        if (StateUtil.isIntakeFull) {
+        if (StateUtil.isTransferFull) {
             if (firstFullBool) { firstFullTimer.start();firstFullBool = false;return }
             if (!firstFullTimer.done()) return
             if (!StateUtil.isFiring) {

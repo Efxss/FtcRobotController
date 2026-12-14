@@ -3,23 +3,28 @@ package org.firstinspires.ftc.teamcode.config.subSystem
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import com.seattlesolvers.solverslib.util.MathUtils
 import org.firstinspires.ftc.teamcode.config.Robot
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 class TurretSS(
     private val robot: Robot
 ) {
     init {
+        robot.turretM.inverted = true
         robot.turretM.resetEncoder()
         robot.turretM.setRunMode(Motor.RunMode.PositionControl)
-        robot.turretM.positionCoefficient = 0.05
-        this.setDegTolerance(3.0)
+        robot.turretM.positionCoefficient = 0.0006
+        this.setDegTolerance(0.5)
     }
-    private val minDeg: Int = -180
-    private val maxDeg: Int = 180
+    private val ticksPerDeg: Double = 8192.0 / 360.0 * 2.75
+    private val minDeg: Int = -220
+    private val maxDeg: Int = 220
     val currentDeg: Int
-        get() = robot.turretM.currentPosition / (8192 / 360 * 2.75).roundToInt()
+        get() = robot.turretM.currentPosition / 63
     var targetDeg: Int = 0
         set(value) { field = value.coerceIn(minDeg, maxDeg) }
+    val targetTicks: Int
+        get() = degToTick(targetDeg)
     private var rawDeg: Double = 0.0
 
     /**
@@ -27,13 +32,20 @@ class TurretSS(
      */
     fun calcTurret(deg: Int) {
         this.rawDeg = deg - Math.toDegrees(robot.follower.pose().heading())
-        this.targetDeg = MathUtils.normalizeDegrees(this.rawDeg, false).roundToInt()
+        this.targetDeg = closestInRange(MathUtils.normalizeDegrees(this.rawDeg, false)).roundToInt()
         robot.turretM.setTargetPosition(degToTick(targetDeg))
         if (!robot.turretM.atTargetPosition()) {
-            robot.turretM.set(0.1)
+            robot.turretM.set(-1.0)
         } else {
             robot.turretM.set(0.0)
         }
+    }
+
+    private fun closestInRange(angle: Double): Double {
+        val current = currentDeg.toDouble()
+        return listOf(angle - 360.0, angle, angle + 360.0)
+            .filter { it >= minDeg && it <= maxDeg }
+            .minByOrNull { abs(it - current) } ?: angle
     }
 
     fun degToTick(deg: Int): Int {

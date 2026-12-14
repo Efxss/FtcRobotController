@@ -21,9 +21,9 @@ class IntakeSS(
         // transfer Motor
         robot.transferM.setRunMode(Motor.RunMode.VelocityControl)
         robot.transferM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE)
-        //robot.transferM.inverted = true
-        robot.transferM.setVeloCoefficients(0.0005, 0.0, 0.000)
-        robot.transferM.setFeedforwardCoefficients(100.0, 1.4)
+        robot.transferM.inverted = true
+        robot.transferM.setVeloCoefficients(0.0075, 0.0, 0.000)
+        robot.transferM.setFeedforwardCoefficients(100.0, 1.83)
     }
 
     /**
@@ -41,17 +41,17 @@ class IntakeSS(
     fun runIntake(): Command = Command.build()
         .setExecute {
             lastMilliAmps = robot.transferM.motorEx.getCurrent(CurrentUnit.MILLIAMPS)
-            if (StateUtil.isIntakeFullOver) {
-                StateUtil.isIntakeFull = false
+            if (StateUtil.isTransferFullOver) {
+                StateUtil.isTransferFull = false
                 this.intakeSpeed = robot.intakeDef
                 this.transferSpeed = robot.intakeDef
             }
             if ((abs(robot.transferM.velocity) <= this.velocityThreshold) &&
                 abs(robot.transferM.motorEx.getCurrent(CurrentUnit.MILLIAMPS) - lastMilliAmps) <= milliAmpsThreshold) {
-                StateUtil.isIntakeFull = true
+                StateUtil.isTransferFull = true
             } else {
-                StateUtil.isIntakeFull = false
-                StateUtil.isIntakeFullOver = false
+                StateUtil.isTransferFull = false
+                StateUtil.isTransferFullOver = false
             }
             robot.intakeM.set(this.intakeSpeed)
             robot.transferM.set(this.transferSpeed)
@@ -70,6 +70,6 @@ class IntakeSS(
 
     fun isFullDeadline(): Command {
         return Command.build()
-            .setDone { StateUtil.isIntakeFull }
+            .setDone { StateUtil.isTransferFull }
     }
 }

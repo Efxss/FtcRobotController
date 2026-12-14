@@ -12,7 +12,6 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.qualcomm.robotcore.hardware.PwmControl
 import com.qualcomm.robotcore.hardware.VoltageSensor
-import com.seattlesolvers.solverslib.controller.PIDFController
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx
@@ -79,23 +78,21 @@ class Robot(
 
     // Intake
 
-    var intakeMCT: Double = 0.1
+    var intakeMCT: Double = 0.05
     val intakeFull = 0.1
-    val intakeFireFull = 0.3
+    val intakeFireFull = 0.6
     val intakeFireNonFull = 0.6
     val intakeDef = 0.5
-    val intakeM by lazy { MotorEx(hardwareMap,"intake1",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx }; // EXH Motor 0
-    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE) as MotorEx } // EXH Motor 1 maybe
-    var intakeMPIDF = PIDFController(0.0005, 0.0, 0.000, 0.00035)
+    val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx } // EXH Motor 0
+    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 1
 
     // Shooter
-    val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.001) as MotorEx }
+    val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.001) as MotorEx } // EXH Motor 2
     val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx } // CH Servo 2
     val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.1) as ServoEx } // CH Servo 0
-    var fireMPIDF = PIDFController(0.04, 0.0, 0.0004, 0.0004)
 
     // Turret
-    val turretM by lazy { MotorEx(hardwareMap, "turret", Motor.GoBILDA.RPM_312).setCachingTolerance(0.001) as MotorEx }
+    val turretM by lazy { MotorEx(hardwareMap, "turret", Motor.GoBILDA.RPM_312).setCachingTolerance(0.001) as MotorEx } // EXH Motor 3
     val turret by lazy { TurretSS(this) }
 
     // Flower DeScorer

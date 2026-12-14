@@ -1,19 +1,17 @@
 package org.firstinspires.ftc.teamcode.config.subSystem
 
-import com.pedropathing.api.Paths
 import com.pedropathing.ivy.Command
 import com.pedropathing.ivy.commands.Commands
 import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.ivy.groups.Groups.sequential
-import com.pedropathing.ivy.pedro.PedroCommands
 import com.pedropathing.math.Pose
 import com.qualcomm.robotcore.util.ElapsedTime
 import com.seattlesolvers.solverslib.hardware.motors.Motor
-import com.seattlesolvers.solverslib.util.MathUtils
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.util.MathUtil
 import org.firstinspires.ftc.teamcode.config.util.StateUtil
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 class FiringSS(
     private val robot: Robot,
@@ -63,7 +61,7 @@ class FiringSS(
                 firstBallGone = false
                 blockerOpen = true
             },
-            Commands.waitMs(300.0), // Was 500
+            Commands.waitMs(500.0), // Was 500
             Commands.instant {
                 robot.pollenBS.set(servoBlock)
                 blockerOpen = false
@@ -72,57 +70,17 @@ class FiringSS(
         ).requiring(robot.pollenBS)
     }
 
-    fun execFiring(autoTurn: Boolean = true): Command {
-        fun turnFun(): Command {
-            fun turning(): Command { return Commands.instant { StateUtil.isTurning = true } }
-            fun stop(): Command = Commands.instant { robot.follower.stop() }
-            fun notTurning(): Command {
-                return Command.build()
-                    .setDone {
-                        val error = MathUtils.normalizeRadians(
-                            robot.follower.pose().heading() -
-                                    MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot),
-                            false
-                        )
-                        abs(error) < Math.toRadians(3.0)
-                    }
-                    .setEnd { StateUtil.isTurning = false }
-            }
-            fun turn(): Command = Commands.lazy {
-                val cur = robot.follower.pose()
-                val heading = MathUtil.cellRadian(cur, this.fieldHalf, this.alliance, this.robot)
-                val target = Pose(cur.x() + 0.0001, cur.y(), heading)
-                PedroCommands.follow(
-                    robot.follower,
-                    Paths.line(cur, target).constant(target)
-                )
-            }
-            return sequential(turning(), stop(), Groups.deadline(notTurning(), turn()))
-        }
-        return if (autoTurn) {
-            sequential(
-                Commands.instant { StateUtil.isFiring = true },
-                Commands.instant {
-                    if (StateUtil.isIntakeFull) { intakeSS.transferSpeed = robot.intakeFireFull } else {
-                        intakeSS.transferSpeed = robot.intakeFireNonFull
-                    }
-                },
-                turnFun(),
-                letGo(),
-                Commands.instant { intakeSS.transferSpeed = robot.intakeDef },
-            )
-        } else {
-            sequential(
-                Commands.instant { StateUtil.isFiring = true },
-                Commands.instant {
-                    if (StateUtil.isIntakeFull) { intakeSS.transferSpeed = robot.intakeFireFull } else {
-                        intakeSS.transferSpeed = robot.intakeFireNonFull
-                    }
-                },
-                letGo(),
-                Commands.instant { intakeSS.transferSpeed = robot.intakeDef },
-            )
-        }
+    fun execFiring(): Command {
+        return sequential(
+            Commands.instant { StateUtil.isFiring = true },
+            Commands.instant {
+                if (StateUtil.isTransferFull) { intakeSS.transferSpeed = robot.intakeFireFull } else {
+                    intakeSS.transferSpeed = robot.intakeFireNonFull
+                }
+            },
+            letGo(),
+            Commands.instant { intakeSS.transferSpeed = robot.intakeDef },
+        )
     }
 
     fun calcFiring(autoCalc: Boolean = true): Command {
@@ -154,7 +112,7 @@ class FiringSS(
                 robot.fireM.set(this.power + boost)
             },
             Commands.infinite {
-                //robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
+                robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
             }
         )
     }
