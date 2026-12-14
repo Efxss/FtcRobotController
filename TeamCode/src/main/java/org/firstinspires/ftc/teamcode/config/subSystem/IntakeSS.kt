@@ -14,7 +14,7 @@ class IntakeSS(
         // Intake Motor
         robot.intakeM.setRunMode(Motor.RunMode.VelocityControl)
         robot.intakeM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE)
-        robot.intakeM.inverted = true
+        robot.intakeM.inverted = false
         robot.intakeM.setVeloCoefficients(0.0005, 0.0, 0.000)
         robot.intakeM.setFeedforwardCoefficients(100.0, 1.4)
 

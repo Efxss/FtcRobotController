@@ -72,7 +72,7 @@ class Robot(
     }
     // Hardware
 
-    val led by lazy { LED(hardwareMap) }
+    val led by lazy { LED(hardwareMap) } // EXH Servo 0
     val voltageSensor by lazy {  hardwareMap.voltageSensor.iterator().next() as VoltageSensor }
     val pnpt by lazy { hardwareMap["pnpt"] as GoBildaPinpointDriver } // CH I2C 2
 
@@ -88,7 +88,7 @@ class Robot(
 
     // Shooter
     val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.001) as MotorEx } // EXH Motor 2
-    val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx } // CH Servo 2
+    val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx } // EXH Servo 1
     val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.1) as ServoEx } // CH Servo 0
 
     // Turret

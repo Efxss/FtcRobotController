@@ -11,7 +11,7 @@ object StateUtil {
     /**
      * Pose Object to pass from auto to teleop for position
      */
-    var endOfAutoPose: Pose = Pose(0.0,0.0, 0.0)
+    var endOfAutoPose: Pose = Pose(0.0,0.0, 90.0)
 
     /**
      * Alliance var to pass from auto to TeleOP

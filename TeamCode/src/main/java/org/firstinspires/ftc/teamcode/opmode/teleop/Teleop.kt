@@ -60,9 +60,6 @@ class Teleop : TeleOpMode() {
 
     override fun onLoop() {
         robot.follower.manual(dp)
-        //if (StateUtil.isFiring && gamepad1.rightBumperWasPressed()) {
-        //    //ManualDrive.driveOrHold(robot.follower, dp) // Do this to make it so when you stop holding the stick it holds position
-        //}
         firingSS.apply {
             power = privateWheelPower; hoodAngle = privateHoodAngle
             kP = fkp; kI = fki; kD = fkd

@@ -17,8 +17,8 @@ class TurretSS(
         this.setDegTolerance(0.5)
     }
     private val ticksPerDeg: Double = 8192.0 / 360.0 * 2.75
-    private val minDeg: Int = -220
-    private val maxDeg: Int = 220
+    private val minDeg: Int = -180
+    private val maxDeg: Int = 180
     val currentDeg: Int
         get() = robot.turretM.currentPosition / 63
     var targetDeg: Int = 0

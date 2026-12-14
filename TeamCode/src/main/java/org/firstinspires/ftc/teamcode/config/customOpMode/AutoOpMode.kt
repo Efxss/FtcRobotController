@@ -87,8 +87,8 @@ abstract class AutoOpMode : OpMode() {
 
     final override fun start() {
         resetRuntime()
-        Scheduler.schedule(intakeSS.runIntake())
-        Scheduler.schedule(firingSS.calcFiring(true))
+        //Scheduler.schedule(intakeSS.runIntake())
+        Scheduler.schedule(firingSS.calcFiring(false))
         Scheduler.schedule(firingSS.calcHalf())
         robot.genTab()
         onStart()

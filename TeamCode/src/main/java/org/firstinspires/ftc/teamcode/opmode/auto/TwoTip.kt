@@ -50,11 +50,6 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val topFlower = robot.p.of(46.4, 127.1, 90.0)
         val topFlowerIn = robot.p.of(46.4, 125.5, 90.0)
 
-        val topFlowerScore = robot.p.of(46.6, 121.25, -80.0)
-        val topFlowerScoreSegment1Start = robot.p.of(46.6, 121.0, 90.0)
-        val topFlowerScoreSegment1End = robot.p.of(46.6, 121.0, -80.0)
-        val topFlowerScoreSegment2Heading = robot.p.of(46.6, 121.0, -80.0)
-
         val bottomFlowerOut = robot.p.of(28.0, 46.0, 180.0)
         val bottomFlowerOutControl1 = robot.p.of(22.972, 80.6709, 0.0)
         val bottomFlowerIn: Pose = robot.p.of(16.2, 46.0, 180.0)
@@ -91,9 +86,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
 
         fun topFlowerRepeatInTwo(): Path = Paths.line(topFlowerOut, topFlowerIn).constant(topFlower)
 
-        fun topFlowerScore(): Path = Paths.line(topFlowerIn, topFlowerScore).heading(Interpolator.piecewise().until(0.9, Interpolator.linear(topFlowerScoreSegment1Start, topFlowerScoreSegment1End)).until(1.0, Interpolator.constant(topFlowerScoreSegment2Heading)))
-
-        fun bottomFlowerOut(): Path = Paths.curve(topFlowerScore, bottomFlowerOutControl1, bottomFlowerOut).constant(bottomFlowerOut)
+        fun bottomFlowerOut(): Path = Paths.curve(topFlowerIn, bottomFlowerOutControl1, bottomFlowerOut).constant(bottomFlowerOut)
 
         fun bottomFlower(): Path = Paths.line(bottomFlowerOut, bottomFlower).constant(bottomFlower)
 
@@ -107,6 +100,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
 
         return Groups.sequential(
             Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull; Constants.foresightConfig.maxPathSpeed.at(1.0) },
+            Commands.instant { firingSS.power = 0.0; firingSS.hoodAngle = 0.1 },
             PedroCommands.follow(robot.follower, bottomCellPullOut()),
             Commands.waitMs(75.0),
             firingSS.execFiring(),
@@ -152,7 +146,6 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                 ),
             ),
             Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull },
-            PedroCommands.follow(robot.follower, topFlowerScore()),
             Groups.parallel(
                 firingSS.execFiring(),
                 Groups.sequential(
