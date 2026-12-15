@@ -1,99 +1,14 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-03T23:44:48.511Z",
+  "timestamp": "2026-12-15T04:09:58.246Z",
   "startPoint": {
-    "x": 31,
+    "x": 31.8,
     "y": 9,
     "name": "bottomCellStartWall",
     "locked": false,
     "headingDeg": 90
   },
   "lines": [
-    {
-      "id": "line-mwmtkzoy-4ezbvm",
-      "color": "#ffc516",
-      "name": "bottomCellPullOut",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 31,
-        "y": 14
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "startDeg": 90,
-        "endDeg": 46,
-        "degrees": 90,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "line-mx2d0dko-4lzifg",
-      "color": "#59a14f",
-      "name": "bottomSpikeOut",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 9,
-        "y": 20
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "piecewise",
-        "reverse": true,
-        "degrees": 270,
-        "startDeg": 45,
-        "endDeg": 270,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.8969465648854962,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 45,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.8969465648854962,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
-      }
-    },
     {
       "id": "line-mx2dyc30-romivl",
       "color": "#b07aa1",
@@ -106,13 +21,13 @@
       "kind": "atomic",
       "endPoint": {
         "x": 9,
-        "y": 10.5
+        "y": 9
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
         "reverse": true,
-        "degrees": 270,
+        "degrees": 180,
         "startDeg": 0,
         "endDeg": 0,
         "piecewiseHeading": {
@@ -147,7 +62,7 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "constant",
+        "type": "piecewise",
         "reverse": true,
         "degrees": 270,
         "startDeg": 0,
@@ -156,22 +71,33 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.99,
+              "endProgress": 0.2,
               "interpolationType": "constant",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "degrees": 270
+                "degrees": 180
               }
             },
             {
-              "startProgress": 0.99,
+              "startProgress": 0.2,
+              "endProgress": 0.98,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 180,
+                "endDeg": 90
+              }
+            },
+            {
+              "startProgress": 0.98,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "degrees": -65
+                "degrees": 90
               }
             }
           ]
@@ -253,54 +179,6 @@
       }
     },
     {
-      "id": "line-mwpmigfg-qy1x5e",
-      "color": "#b07aa1",
-      "name": "topFlowerScore",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 46.6,
-        "y": 121
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "piecewise",
-        "reverse": true,
-        "degrees": 0,
-        "startDeg": 0,
-        "endDeg": 0,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.9,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": -80
-              }
-            },
-            {
-              "startProgress": 0.9,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": -80
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "line-mwmtmay2-c2h3d9",
       "color": "#76b7b2",
       "name": "bottomFlowerOut",
@@ -321,7 +199,7 @@
         }
       ],
       "heading": {
-        "type": "constant",
+        "type": "piecewise",
         "reverse": true,
         "degrees": 180,
         "startDeg": 180,
@@ -330,12 +208,33 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 1,
+              "endProgress": 0.5,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 90
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 0.98,
               "interpolationType": "linear",
               "reversed": false,
+              "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
+                "startDeg": 90,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.98,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 180
               }
             }
           ]
@@ -441,7 +340,12 @@
         "x": 13.688343965471693,
         "y": 89.49020348875491
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 39.865286170680406,
+          "y": 83.69591754056762
+        }
+      ],
       "heading": {
         "type": "constant",
         "reverse": true,
@@ -630,14 +534,6 @@
   "sequence": [
     {
       "kind": "path",
-      "lineId": "line-mwmtkzoy-4ezbvm"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mx2d0dko-4lzifg"
-    },
-    {
-      "kind": "path",
       "lineId": "line-mx2dyc30-romivl"
     },
     {
@@ -651,10 +547,6 @@
     {
       "kind": "path",
       "lineId": "line-mwpll8rz-co9d43"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mwpmigfg-qy1x5e"
     },
     {
       "kind": "path",
@@ -681,6 +573,8 @@
     "kFriction": 0.1,
     "rLength": 17.5,
     "rWidth": 17.5,
+    "drivetrainOffsetX": 0,
+    "drivetrainOffsetY": 0,
     "safetyMargin": 1,
     "maxAcceleration": 50,
     "maxDeceleration": 50
