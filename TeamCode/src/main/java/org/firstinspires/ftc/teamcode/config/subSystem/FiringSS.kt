@@ -19,9 +19,11 @@ class FiringSS(
     private val intakeSS: IntakeSS,
 ) {
     init {
-        robot.fireM.inverted = true
+        robot.fireM.inverted = false
         robot.fireM.setRunMode(Motor.RunMode.VelocityControl)
         robot.fireM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
+        robot.fireM.setVeloCoefficients(8.0, 0.0, 0.0)
+        robot.fireM.setFeedforwardCoefficients(100.0, 1.4)
     }
     private var fieldHalf: Robot.FieldHalf = Robot.FieldHalf.TOP
     private var currentVel: Double = 0.0
@@ -107,9 +109,9 @@ class FiringSS(
                     this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
                 }
                 robot.hoodDS.set(this.hoodAngle)
-                applyGains()
+                //applyGains()
                 this.boost = if (blockerOpen && firstBallGone) volleyBoost else 0.0
-                robot.fireM.set(this.power + boost)
+                robot.fireM.set(this.power)
             },
             Commands.infinite {
                 robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
