@@ -19,8 +19,8 @@ class TurretSS(
     private val ticksPerDeg: Double = 8192.0 / 360.0 * 2.75
     private val minDeg: Int = -180
     private val maxDeg: Int = 180
-    val currentDeg: Int
-        get() = robot.turretM.currentPosition / 63
+    val currentDeg: Double
+        get() = robot.turretM.currentPosition / (8192.0 * 2.75) / 360
     var targetDeg: Int = 0
         set(value) { field = value.coerceIn(minDeg, maxDeg) }
     val targetTicks: Int
@@ -42,7 +42,7 @@ class TurretSS(
     }
 
     private fun closestInRange(angle: Double): Double {
-        val current = currentDeg.toDouble()
+        val current = currentDeg
         return listOf(angle - 360.0, angle, angle + 360.0)
             .filter { it >= minDeg && it <= maxDeg }
             .minByOrNull { abs(it - current) } ?: angle

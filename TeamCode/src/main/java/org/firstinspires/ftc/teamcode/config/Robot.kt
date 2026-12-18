@@ -80,9 +80,9 @@ class Robot(
 
     var intakeMCT: Double = 0.05
     val intakeFull = 0.1
-    val intakeFireFull = 0.6
-    val intakeFireNonFull = 0.6
-    val intakeDef = 0.5
+    val intakeFireFull = 0.9
+    val intakeFireNonFull = 0.9
+    val intakeDef = 0.65
     val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx } // EXH Motor 0
     val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 1
 
