@@ -22,8 +22,9 @@ class FiringSS(
         robot.fireM.inverted = false
         robot.fireM.setRunMode(Motor.RunMode.VelocityControl)
         robot.fireM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
-        robot.fireM.setVeloCoefficients(8.0, 0.0, 0.0)
-        robot.fireM.setFeedforwardCoefficients(100.0, 1.4)
+        robot.fireM.setBuffer(1.0)
+        //robot.fireM.setVeloCoefficients(80.0, 0.0, 0.0)
+        //robot.fireM.setFeedforwardCoefficients(100.0, 1.4)
     }
     private var fieldHalf: Robot.FieldHalf = Robot.FieldHalf.TOP
     private var currentVel: Double = 0.0
@@ -37,7 +38,7 @@ class FiringSS(
     private var boost: Double = 0.0
     private var comp: Double = 0.0
     private lateinit var refPose: Pose
-    var kP: Double = 1.0
+    var kP: Double = 80.0
     var kI: Double = 0.0
     var kD: Double = 0.0
     var kS: Double = 100.0
@@ -109,7 +110,7 @@ class FiringSS(
                     this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
                 }
                 robot.hoodDS.set(this.hoodAngle)
-                //applyGains()
+                applyGains()
                 this.boost = if (blockerOpen && firstBallGone) volleyBoost else 0.0
                 robot.fireM.set(this.power)
             },
@@ -132,12 +133,12 @@ class FiringSS(
     fun getVolts(): Double = this.volts
 
     private fun applyGains() {
-        if (this.voltTimer.milliseconds() >= 200.0) {
+        if (this.voltTimer.milliseconds() >= 20.0) {
             this.volts = robot.getVolts().coerceAtLeast(8.0)
             this.voltTimer.reset()
         }
         this.comp = if (useVoltComp) voltRef / volts else 1.0
-        robot.fireM.setVeloCoefficients(kP, kI, kD)
+        robot.fireM.setVeloCoefficients(kP * comp, kI, kD)
         robot.fireM.setFeedforwardCoefficients(kS * comp, kV * comp)
     }
 

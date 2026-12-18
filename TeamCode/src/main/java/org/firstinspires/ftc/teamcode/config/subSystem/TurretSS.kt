@@ -13,6 +13,7 @@ class TurretSS(
         robot.turretM.inverted = true
         robot.turretM.resetEncoder()
         robot.turretM.setRunMode(Motor.RunMode.PositionControl)
+        robot.turretM.setBuffer(1.0)
         robot.turretM.positionCoefficient = 0.0008
         this.setDegTolerance(0.5)
     }
