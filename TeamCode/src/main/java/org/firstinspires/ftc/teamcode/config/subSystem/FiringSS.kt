@@ -111,9 +111,12 @@ class FiringSS(
                     this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
                 }
                 robot.hoodDS.set(this.hoodAngle)
-                applyGains()
-                this.boost = if (blockerOpen && firstBallGone) volleyBoost else 0.0
-                //robot.fireM.set(targetPower())
+                //applyGains()
+                // TODO() REMOVE THIS IS TEMP CODE
+                robot.fireM.setVeloCoefficients(kP, kI, kD)
+                robot.fireM.setFeedforwardCoefficients(kS, kV)
+                // TODO() END
+                // robot.fireM.set(targetPower())
                 this.power *= (voltRef / volts)
                 robot.fireM.set(this.power)
             },
