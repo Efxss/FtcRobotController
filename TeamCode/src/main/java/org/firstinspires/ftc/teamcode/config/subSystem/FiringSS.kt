@@ -10,7 +10,6 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.util.MathUtil
 import org.firstinspires.ftc.teamcode.config.util.StateUtil
-import kotlin.math.abs
 import kotlin.math.roundToInt
 
 class FiringSS(
@@ -37,8 +36,10 @@ class FiringSS(
     private var firstBallGone: Boolean = false
     private var boost: Double = 0.0
     private var comp: Double = 0.0
+    private val initRampVel = 0.28
+    private val lastRampVel = 0.5
     private lateinit var refPose: Pose
-    var kP: Double = 80.0
+    var kP: Double = 10.0
     var kI: Double = 0.0
     var kD: Double = 0.0
     var kS: Double = 100.0
@@ -51,7 +52,7 @@ class FiringSS(
     var volleyMinVel: Double = 0.0
         private set
     var volleyBoost: Double = 0.0
-    var shotDropThreshold: Double = 60.0
+    var shotDropThreshold: Double = 70.0
     var power: Double = 0.0
     var hoodAngle: Double = 0.0
 
@@ -112,7 +113,7 @@ class FiringSS(
                 robot.hoodDS.set(this.hoodAngle)
                 applyGains()
                 this.boost = if (blockerOpen && firstBallGone) volleyBoost else 0.0
-                robot.fireM.set(this.power)
+                robot.fireM.set(targetPower())
             },
             Commands.infinite {
                 robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
@@ -128,9 +129,13 @@ class FiringSS(
 
     fun targetVel(): Double = MathUtil.pidfPower(this.power)
 
-    fun atSpeed(): Boolean = this.power != 0.0 && abs(targetVel() - this.currentVel) <= this.speedTolerance
-
     fun getVolts(): Double = this.volts
+
+    private fun targetPower(): Double = when {
+        !StateUtil.isFiring -> this.power - this.initRampVel
+        this.blockerOpen && this.firstBallGone -> this.power + this.lastRampVel
+        else -> this.power
+    }
 
     private fun applyGains() {
         if (this.voltTimer.milliseconds() >= 20.0) {

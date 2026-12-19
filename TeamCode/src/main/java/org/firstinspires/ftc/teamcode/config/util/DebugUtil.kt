@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.config.util
 import com.bylazar.telemetry.TelemetryManager
 import com.pedropathing.follower.Follower
 import com.qualcomm.robotcore.hardware.Gamepad
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.subSystem.FiringSS
 import org.firstinspires.ftc.teamcode.config.subSystem.IntakeSS
@@ -62,6 +63,7 @@ class DebugUtil(
             addData("Intake Wanted Speed", intakeSS.intakeSpeed)
             addData("Transfer Real Speed", robot.transferM.velocity)
             addData("Transfer Wanted Speed", intakeSS.transferSpeed)
+            addData("Transfer Amps", robot.transferM.motorEx.getCurrent(CurrentUnit.MILLIAMPS))
             addData("Is Firing", StateUtil.isFiring)
             addData("Turret Deg", robot.turret.currentDeg)
             addData("Turret Motor Ticks", robot.turretM.currentPosition)
@@ -80,6 +82,7 @@ class DebugUtil(
             addData("Shooter At Speed", firingSS.atSpeed())
             addData("Shooter Vel At Fire", firingSS.velAtFire)
             addData("Shooter Volley Min Vel", firingSS.volleyMinVel)
+            addData("Shooter Amps", robot.fireM.motorEx.getCurrent(CurrentUnit.MILLIAMPS))
             addData("Volts", firingSS.getVolts())
             //addData("Shooter Velocity", firingSS.getVelocity())
             //addData("Shooter PIDF Calc", firingSS.power)

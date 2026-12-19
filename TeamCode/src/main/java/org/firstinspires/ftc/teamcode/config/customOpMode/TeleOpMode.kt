@@ -109,7 +109,7 @@ abstract class TeleOpMode : OpMode() {
             //Robot.Alliance.RED -> { Pose(132.3, 132.3, Math.toRadians(270.0)) } // Corner close alliance
             Robot.Alliance.RED -> { Pose(55.0, 9.0, Math.toRadians(90.0)) } // Corner close alliance
         }
-        Scheduler.schedule(intakeSS.runIntake())
+        //Scheduler.schedule(intakeSS.runIntake())
         Scheduler.schedule(firingSS.calcHalf())
         robot.genTab()
         onStart()
@@ -196,7 +196,8 @@ abstract class TeleOpMode : OpMode() {
                 }
             }
             robot.led.green()
-        } else if (!StateUtil.isFiring){
+        } else if (!StateUtil.isFiring) {
+            intakeSS.intakeSpeed = robot.intakeDef
             robot.led.blue()
         }
         onLoop()

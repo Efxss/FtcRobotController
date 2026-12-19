@@ -13,7 +13,7 @@ class IntakeSS(
     init {
         // Intake Motor
         robot.intakeM.setRunMode(Motor.RunMode.VelocityControl)
-        robot.intakeM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE)
+        robot.intakeM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
         robot.intakeM.setBuffer(1.0)
         robot.intakeM.inverted = false
         robot.intakeM.setVeloCoefficients(0.0005, 0.0, 0.000)
@@ -21,7 +21,7 @@ class IntakeSS(
 
         // transfer Motor
         robot.transferM.setRunMode(Motor.RunMode.VelocityControl)
-        robot.transferM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE)
+        robot.transferM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
         robot.transferM.setBuffer(1.0)
         robot.transferM.inverted = true
         robot.transferM.setVeloCoefficients(0.0075, 0.0, 0.000)

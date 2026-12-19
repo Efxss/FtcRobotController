@@ -12,7 +12,7 @@ class Teleop : TeleOpMode() {
     companion object {
         @JvmField
         @Sorter(sort = 0)
-        var fkp: Double = 8.0
+        var fkp: Double = 10.0
         @JvmField
         @Sorter(sort = 1)
         var fki: Double = 0.0
@@ -39,13 +39,19 @@ class Teleop : TeleOpMode() {
         var privateHoodAngle: Double = 0.1
         @JvmField
         @Sorter(sort = 9)
-        var privateWheelPower: Double = 0.0
+        var privateWheelPower: Double = 0.56
         @JvmField
         @Sorter(sort = 10)
         var fVolleyBoost: Double = 0.08
         @JvmField
         @Sorter(sort = 11)
-        var fShotDropThreshold: Double = 80.0
+        var fShotDropThreshold: Double = 120.0
+        @JvmField
+        @Sorter(sort = 12)
+        var initRampVel = 0.28
+        @JvmField
+        @Sorter(sort = 13)
+        var lastRampVel = 0.5
 
     }
     override val alliance = Robot.Alliance.RED
