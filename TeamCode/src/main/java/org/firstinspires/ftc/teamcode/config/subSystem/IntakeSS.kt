@@ -14,17 +14,17 @@ class IntakeSS(
         // Intake Motor
         robot.intakeM.setRunMode(Motor.RunMode.VelocityControl)
         robot.intakeM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
-        robot.intakeM.setBuffer(1.0)
+        robot.intakeM.setBuffer(0.9)
         robot.intakeM.inverted = false
-        robot.intakeM.setVeloCoefficients(0.0005, 0.0, 0.000)
+        robot.intakeM.setVeloCoefficients(1.0, 0.0, 0.000)
         robot.intakeM.setFeedforwardCoefficients(100.0, 1.4)
 
         // transfer Motor
         robot.transferM.setRunMode(Motor.RunMode.VelocityControl)
         robot.transferM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
-        robot.transferM.setBuffer(1.0)
+        robot.transferM.setBuffer(0.9)
         robot.transferM.inverted = true
-        robot.transferM.setVeloCoefficients(0.0075, 0.0, 0.000)
+        robot.transferM.setVeloCoefficients(1.0, 0.0, 0.000)
         robot.transferM.setFeedforwardCoefficients(100.0, 1.83)
     }
 
@@ -32,6 +32,9 @@ class IntakeSS(
      * The Velocity of the intake like what did you think it would be???
      */
     var intakeSpeed: Double = robot.intakeDef
+    /**
+     * The Velocity of the transfer like what did you think it would be???
+     */
     var transferSpeed: Double = robot.intakeDef
     private var currentVel: Double = 0.0
     private var pidfVelocity: Double = 0.0

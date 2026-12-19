@@ -44,7 +44,7 @@ class FiringSS(
     var kD: Double = 0.0
     var kS: Double = 100.0
     var kV: Double = 1.4
-    var voltRef: Double = 12.5
+    var voltRef: Double = 12.0
     var useVoltComp: Boolean = true
     var speedTolerance: Double = 40.0
     var velAtFire: Double = 0.0
@@ -113,7 +113,9 @@ class FiringSS(
                 robot.hoodDS.set(this.hoodAngle)
                 applyGains()
                 this.boost = if (blockerOpen && firstBallGone) volleyBoost else 0.0
-                robot.fireM.set(targetPower())
+                //robot.fireM.set(targetPower())
+                this.power *= (voltRef / volts)
+                robot.fireM.set(this.power)
             },
             Commands.infinite {
                 robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
@@ -143,8 +145,8 @@ class FiringSS(
             this.voltTimer.reset()
         }
         this.comp = if (useVoltComp) voltRef / volts else 1.0
-        robot.fireM.setVeloCoefficients(kP * comp, kI, kD)
-        robot.fireM.setFeedforwardCoefficients(kS * comp, kV * comp)
+        robot.fireM.setVeloCoefficients(kP, kI, kD)
+        robot.fireM.setFeedforwardCoefficients(kS, kV * comp)
     }
 
     fun reset() {
