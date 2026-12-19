@@ -14,7 +14,7 @@ class TurretSS(
         robot.turretM.resetEncoder()
         robot.turretM.setRunMode(Motor.RunMode.PositionControl)
         robot.turretM.setBuffer(1.0)
-        robot.turretM.positionCoefficient = 0.0008
+        robot.turretM.positionCoefficient = 0.0006
         this.setDegTolerance(0.5)
     }
     private val ticksPerDeg: Double = 8192.0 / 360.0 * 2.75

@@ -24,8 +24,8 @@ class IntakeSS(
         robot.transferM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
         robot.transferM.setBuffer(0.9)
         robot.transferM.inverted = true
-        robot.transferM.setVeloCoefficients(1.0, 0.0, 0.000)
-        robot.transferM.setFeedforwardCoefficients(100.0, 1.83)
+        //robot.transferM.setVeloCoefficients(1.0, 0.0, 0.000)
+        //robot.transferM.setFeedforwardCoefficients(100.0, 1.83)
     }
 
     /**
@@ -35,11 +35,11 @@ class IntakeSS(
     /**
      * The Velocity of the transfer like what did you think it would be???
      */
-    var transferSpeed: Double = robot.intakeDef
+    var transferSpeed: Double = 0.4
     private var currentVel: Double = 0.0
     private var pidfVelocity: Double = 0.0
-    private var velocityThreshold: Double = 480.0
-    private var milliAmpsThreshold: Double = 2000.0
+    private var velocityThreshold: Double = 280.0
+    private var milliAmpsThreshold: Double = 3000.0
     private var lastMilliAmps: Double = 0.0
     private var rev = true
 

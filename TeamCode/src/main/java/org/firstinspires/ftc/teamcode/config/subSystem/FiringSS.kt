@@ -5,6 +5,7 @@ import com.pedropathing.ivy.commands.Commands
 import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.ivy.groups.Groups.sequential
 import com.pedropathing.math.Pose
+import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.util.ElapsedTime
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.teamcode.config.Robot
@@ -22,6 +23,7 @@ class FiringSS(
         robot.fireM.setRunMode(Motor.RunMode.VelocityControl)
         robot.fireM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
         robot.fireM.setBuffer(1.0)
+        robot.fireM.motor.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         //robot.fireM.setVeloCoefficients(80.0, 0.0, 0.0)
         //robot.fireM.setFeedforwardCoefficients(100.0, 1.4)
     }
@@ -116,9 +118,9 @@ class FiringSS(
                 robot.fireM.setVeloCoefficients(kP, kI, kD)
                 robot.fireM.setFeedforwardCoefficients(kS, kV)
                 // TODO() END
-                // robot.fireM.set(targetPower())
-                this.power *= (voltRef / volts)
-                robot.fireM.set(this.power)
+                robot.fireM.set(targetPower())
+                //this.power *= (voltRef / volts)
+                //robot.fireM.set(this.power)
             },
             Commands.infinite {
                 robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
@@ -137,9 +139,9 @@ class FiringSS(
     fun getVolts(): Double = this.volts
 
     private fun targetPower(): Double = when {
-        !StateUtil.isFiring -> this.power - this.initRampVel
-        this.blockerOpen && this.firstBallGone -> this.power + this.lastRampVel
-        else -> this.power
+        !StateUtil.isFiring -> (this.power - this.initRampVel) * (voltRef / volts)
+        this.blockerOpen && this.firstBallGone -> (this.power + this.lastRampVel) * (voltRef / volts)
+        else -> (this.power) * (voltRef / volts)
     }
 
     private fun applyGains() {

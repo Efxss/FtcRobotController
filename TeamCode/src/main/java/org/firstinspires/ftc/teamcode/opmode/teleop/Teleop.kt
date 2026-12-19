@@ -48,10 +48,10 @@ class Teleop : TeleOpMode() {
         var fShotDropThreshold: Double = 120.0
         @JvmField
         @Sorter(sort = 12)
-        var initRampVel = 0.28
+        var fInitRampVel = 0.28
         @JvmField
         @Sorter(sort = 13)
-        var lastRampVel = 0.5
+        var fLastRampVel = 0.5
 
     }
     override val alliance = Robot.Alliance.RED
