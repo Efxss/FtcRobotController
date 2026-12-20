@@ -83,11 +83,11 @@ class Robot(
     val intakeFireFull = 0.9
     val intakeFireNonFull = 0.9
     val intakeDef = 0.65
-    val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx } // EXH Motor 0
+    val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx } // EXH Motor 2
     val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 1
 
     // Shooter
-    val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.001) as MotorEx } // EXH Motor 2
+    val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.001) as MotorEx } // EXH Motor 0
     val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx } // EXH Servo 1
     val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.1) as ServoEx } // CH Servo 0
 

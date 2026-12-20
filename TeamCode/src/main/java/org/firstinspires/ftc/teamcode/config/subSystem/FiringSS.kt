@@ -6,7 +6,8 @@ import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.ivy.groups.Groups.sequential
 import com.pedropathing.math.Pose
 import com.qualcomm.robotcore.hardware.DcMotor
-import com.qualcomm.robotcore.util.ElapsedTime
+import com.seattlesolvers.solverslib.controller.PIDFController
+import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.util.MathUtil
@@ -33,11 +34,9 @@ class FiringSS(
     private val servoGo: Double = 0.42
     private var distance: Double = 0.0
     private var blockerOpen: Boolean = false
-    private var volts: Double = 12.5
-    private val voltTimer = ElapsedTime()
+    private val volts: Double
+        get() = robot.getVolts()
     private var firstBallGone: Boolean = false
-    private var boost: Double = 0.0
-    private var comp: Double = 0.0
     private val initRampVel = 0.28
     private val lastRampVel = 0.5
     private lateinit var refPose: Pose
@@ -47,16 +46,16 @@ class FiringSS(
     var kS: Double = 100.0
     var kV: Double = 1.4
     var voltRef: Double = 12.0
-    var useVoltComp: Boolean = true
     var speedTolerance: Double = 40.0
     var velAtFire: Double = 0.0
         private set
     var volleyMinVel: Double = 0.0
         private set
-    var volleyBoost: Double = 0.0
     var shotDropThreshold: Double = 70.0
     var power: Double = 0.0
     var hoodAngle: Double = 0.0
+    val pidf: PIDFController = PIDFController(1.0, 0.0, 0.0, 1.0)
+    val feedForward: SimpleMotorFeedforward = SimpleMotorFeedforward(100.0, 1.4, 0.0)
 
     fun letGo(): Command {
         return sequential(
@@ -95,7 +94,7 @@ class FiringSS(
                 this.currentVel = robot.fireM.correctedVelocity
                 if (blockerOpen) {
                     volleyMinVel = volleyMinVel.coerceAtMost(this.currentVel)
-                    if (targetVel() - this.currentVel > shotDropThreshold) firstBallGone = true
+                    if (velAtFire - this.currentVel > shotDropThreshold) firstBallGone = true
                 }
                 if (autoCalc) {
                     refPose = when (alliance) {
@@ -113,14 +112,8 @@ class FiringSS(
                     this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
                 }
                 robot.hoodDS.set(this.hoodAngle)
-                //applyGains()
-                // TODO() REMOVE THIS IS TEMP CODE
-                robot.fireM.setVeloCoefficients(kP, kI, kD)
-                robot.fireM.setFeedforwardCoefficients(kS, kV)
-                // TODO() END
+                applyGains()
                 robot.fireM.set(targetPower())
-                //this.power *= (voltRef / volts)
-                //robot.fireM.set(this.power)
             },
             Commands.infinite {
                 robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
@@ -136,22 +129,19 @@ class FiringSS(
 
     fun targetVel(): Double = MathUtil.pidfPower(this.power)
 
-    fun getVolts(): Double = this.volts
-
     private fun targetPower(): Double = when {
-        !StateUtil.isFiring -> (this.power - this.initRampVel) * (voltRef / volts)
-        this.blockerOpen && this.firstBallGone -> (this.power + this.lastRampVel) * (voltRef / volts)
-        else -> (this.power) * (voltRef / volts)
+        this.blockerOpen && this.firstBallGone -> {
+            this.power + this.lastRampVel
+        }
+        else -> {
+            (this.power - this.initRampVel).coerceAtLeast(0.0)
+        }
     }
 
     private fun applyGains() {
-        if (this.voltTimer.milliseconds() >= 20.0) {
-            this.volts = robot.getVolts().coerceAtLeast(8.0)
-            this.voltTimer.reset()
-        }
-        this.comp = if (useVoltComp) voltRef / volts else 1.0
+        val voltMult = voltRef / volts
         robot.fireM.setVeloCoefficients(kP, kI, kD)
-        robot.fireM.setFeedforwardCoefficients(kS, kV * comp)
+        robot.fireM.setFeedforwardCoefficients(kS * voltMult, kV * voltMult)
     }
 
     fun reset() {
