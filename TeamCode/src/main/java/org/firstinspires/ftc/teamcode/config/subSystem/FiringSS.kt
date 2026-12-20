@@ -37,8 +37,8 @@ class FiringSS(
     private val volts: Double
         get() = robot.getVolts()
     private var firstBallGone: Boolean = false
-    private val initRampVel = 0.28
-    private val lastRampVel = 0.5
+    var initRampVel = 0.28
+    var lastRampVel = 0.5
     private lateinit var refPose: Pose
     var kP: Double = 10.0
     var kI: Double = 0.0
@@ -46,7 +46,6 @@ class FiringSS(
     var kS: Double = 100.0
     var kV: Double = 1.4
     var voltRef: Double = 12.0
-    var speedTolerance: Double = 40.0
     var velAtFire: Double = 0.0
         private set
     var volleyMinVel: Double = 0.0
@@ -139,9 +138,9 @@ class FiringSS(
     }
 
     private fun applyGains() {
-        val voltMult = voltRef / volts
         robot.fireM.setVeloCoefficients(kP, kI, kD)
-        robot.fireM.setFeedforwardCoefficients(kS * voltMult, kV * voltMult)
+        robot.fireM.setFeedforwardCoefficients(kS * (voltRef / volts), kV * (voltRef / volts))
+        //robot.fireM.setFeedforwardCoefficients(kS, kV)
     }
 
     fun reset() {

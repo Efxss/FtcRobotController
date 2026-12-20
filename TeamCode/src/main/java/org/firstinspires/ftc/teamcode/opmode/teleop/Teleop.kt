@@ -27,24 +27,21 @@ class Teleop : TeleOpMode() {
         var fkv: Double = 1.4
         @JvmField
         @Sorter(sort = 5)
-        var fVoltRef: Double = 12.5
+        var fVoltRef: Double = 12.0
         @JvmField
         @Sorter(sort = 6)
-        var fSpeedTolerance: Double = 40.0
-        @JvmField
-        @Sorter(sort = 7)
         var privateHoodAngle: Double = 0.1
         @JvmField
-        @Sorter(sort = 8)
+        @Sorter(sort = 7)
         var privateWheelPower: Double = 0.56
         @JvmField
-        @Sorter(sort = 9)
-        var fShotDropThreshold: Double = 120.0
+        @Sorter(sort = 8)
+        var fShotDropThreshold: Double = 70.0
         @JvmField
-        @Sorter(sort = 10)
+        @Sorter(sort = 9)
         var fInitRampVel = 0.28
         @JvmField
-        @Sorter(sort = 11)
+        @Sorter(sort = 10)
         var fLastRampVel = 0.5
 
     }
@@ -65,8 +62,8 @@ class Teleop : TeleOpMode() {
             kP = fkp; kI = fki; kD = fkd
             kS = fks; kV = fkv
             voltRef = fVoltRef
-            speedTolerance = fSpeedTolerance
             shotDropThreshold = fShotDropThreshold
+            initRampVel = fInitRampVel; lastRampVel = fLastRampVel
         }
         robot.follower.update()
         elapsedTime.reset()
