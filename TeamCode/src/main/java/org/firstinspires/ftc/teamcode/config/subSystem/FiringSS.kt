@@ -6,10 +6,12 @@ import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.ivy.groups.Groups.sequential
 import com.pedropathing.math.Pose
 import com.qualcomm.robotcore.hardware.DcMotor
+import com.qualcomm.robotcore.util.ElapsedTime
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.util.MathUtil
 import org.firstinspires.ftc.teamcode.config.util.StateUtil
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 class FiringSS(
@@ -30,12 +32,14 @@ class FiringSS(
     private val servoGo: Double = 0.42
     private var distance: Double = 0.0
     private var blockerOpen: Boolean = false
+    private var inTolerance: Boolean = false
+    private val steadyTimer = ElapsedTime()
     private val volts: Double
         get() = robot.getVolts()
     private var firstBallGone: Boolean = false
+    private lateinit var refPose: Pose
     var initRampVel = 0.28
     var lastRampVel = 0.5
-    private lateinit var refPose: Pose
     var kP: Double = 10.0
     var kI: Double = 0.0
     var kD: Double = 0.0
@@ -49,6 +53,10 @@ class FiringSS(
     var shotDropThreshold: Double = 70.0
     var power: Double = 0.0
     var hoodAngle: Double = 0.0
+    var speedTolerance: Double = 47.0
+    var steadyMs: Double = 250.0
+    var readyTimeoutMs: Double = 1000.0
+    var gateLeadMs: Double = 100.0
 
     fun letGo(): Command {
         return sequential(
@@ -69,14 +77,21 @@ class FiringSS(
     }
 
     fun execFiring(): Command {
+        var fireSpeed = robot.intakeFireNonFull
         return sequential(
             Commands.instant { StateUtil.isFiring = true },
+            waitForSpeed(),
             Commands.instant {
-                if (StateUtil.isTransferFull) { intakeSS.transferSpeed = robot.intakeFireFull } else {
-                    intakeSS.transferSpeed = robot.intakeFireNonFull
-                }
+                fireSpeed = if (StateUtil.isTransferFull) robot.intakeFireFull else robot.intakeFireNonFull
+                intakeSS.transferSpeed = 0.0 // Nothing pushing on the balls while the gate swings open
             },
-            letGo(),
+            Groups.parallel(
+                letGo(),
+                sequential(
+                    Commands.waitMs(gateLeadMs),
+                    Commands.instant { intakeSS.transferSpeed = fireSpeed },
+                ),
+            ),
             Commands.instant { intakeSS.transferSpeed = robot.intakeDef },
         )
     }
@@ -106,7 +121,10 @@ class FiringSS(
                 }
                 robot.hoodDS.set(this.hoodAngle)
                 applyGains()
-                robot.fireM.set(targetPower())
+                val nowInTolerance = abs(targetVel() - this.currentVel) <= speedTolerance
+                if (nowInTolerance && !inTolerance) steadyTimer.reset()
+                inTolerance = nowInTolerance
+                robot.fireM.set(holdPower())
             },
             Commands.infinite {
                 robot.turret.calcTurret(Math.toDegrees(MathUtil.cellRadian(robot.follower.pose(), this.fieldHalf, this.alliance, this.robot)).roundToInt())
@@ -122,6 +140,17 @@ class FiringSS(
 
     fun targetVel(): Double = MathUtil.pidfPower(this.power)
 
+    fun isReady(): Boolean = inTolerance && steadyTimer.milliseconds() >= steadyMs
+
+    private fun holdPower(): Double {
+        return (this.power - this.initRampVel).coerceAtLeast(0.0)
+    }
+
+    private fun waitForSpeed(): Command = Groups.race(
+        Commands.waitUntil { isReady() },
+        Commands.waitMs(readyTimeoutMs),
+    )
+
     private fun targetPower(): Double = when {
         this.blockerOpen && this.firstBallGone -> {
             this.power + this.lastRampVel
@@ -132,8 +161,9 @@ class FiringSS(
     }
 
     private fun applyGains() {
-        robot.fireM.setVeloCoefficients(kP, kI, kD)
-        robot.fireM.setFeedforwardCoefficients(kS * (voltRef / volts), kV * (voltRef / volts))
+        val comp = voltRef / volts
+        robot.fireM.setVeloCoefficients(kP * comp, kI * comp, kD * comp)
+        robot.fireM.setFeedforwardCoefficients(kS * comp, kV * comp)
         //robot.fireM.setFeedforwardCoefficients(kS, kV)
     }
 
