@@ -6,8 +6,6 @@ import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.ivy.groups.Groups.sequential
 import com.pedropathing.math.Pose
 import com.qualcomm.robotcore.hardware.DcMotor
-import com.seattlesolvers.solverslib.controller.PIDFController
-import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.util.MathUtil
@@ -25,8 +23,6 @@ class FiringSS(
         robot.fireM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
         robot.fireM.setBuffer(1.0)
         robot.fireM.motor.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-        //robot.fireM.setVeloCoefficients(80.0, 0.0, 0.0)
-        //robot.fireM.setFeedforwardCoefficients(100.0, 1.4)
     }
     private var fieldHalf: Robot.FieldHalf = Robot.FieldHalf.TOP
     private var currentVel: Double = 0.0
@@ -53,8 +49,6 @@ class FiringSS(
     var shotDropThreshold: Double = 70.0
     var power: Double = 0.0
     var hoodAngle: Double = 0.0
-    val pidf: PIDFController = PIDFController(1.0, 0.0, 0.0, 1.0)
-    val feedForward: SimpleMotorFeedforward = SimpleMotorFeedforward(100.0, 1.4, 0.0)
 
     fun letGo(): Command {
         return sequential(

@@ -24,7 +24,7 @@ class Robot(
 ) {
     // Classes
     class LED(hardwareMap: HardwareMap) {
-        private val led: ServoEx = ServoEx(hardwareMap, "LED").setCachingTolerance(0.05)
+        private val led: ServoEx = ServoEx(hardwareMap, "LED").setCachingTolerance(0.08)
         init { led.setPwm(PwmControl.PwmRange(500.0, 2500.0)) }
 
         fun red() = led.set(LEDColor.RED.pos)
@@ -84,15 +84,15 @@ class Robot(
     val intakeFireNonFull = 0.9
     val intakeDef = 0.65
     val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(intakeMCT) as MotorEx } // EXH Motor 2
-    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 1
+    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.1) as MotorEx } // EXH Motor 1
 
     // Shooter
-    val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.001) as MotorEx } // EXH Motor 0
-    val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.0) as ServoEx } // EXH Servo 1
-    val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.1) as ServoEx } // CH Servo 0
+    val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 0
+    val hoodDS by lazy { ServoEx(hardwareMap, "hood").setCachingTolerance(0.05) as ServoEx } // EXH Servo 1
+    val pollenBS by lazy { ServoEx(hardwareMap, "pollen").setCachingTolerance(0.2) as ServoEx } // CH Servo 0
 
     // Turret
-    val turretM by lazy { MotorEx(hardwareMap, "turret", Motor.GoBILDA.RPM_312).setCachingTolerance(0.001) as MotorEx } // EXH Motor 3
+    val turretM by lazy { MotorEx(hardwareMap, "turret", Motor.GoBILDA.RPM_312).setCachingTolerance(0.04) as MotorEx } // EXH Motor 3
     val turret by lazy { TurretSS(this) }
 
     // Flower DeScorer
@@ -128,25 +128,5 @@ class Robot(
             add(49.0, 0.105)
             add(54.0, 0.108)
         }.createLUT()
-        // OLD
-        // Flywheel Power
-        //fireTab.apply {
-        //    add(27.5, 0.75)
-        //    add(40.0, 0.76)
-        //    add(45.0, 0.78)
-        //    add(47.9, 0.79)
-        //    add(56.68, 0.8)
-        //    add(99.85, 0.8)
-        //}.createLUT()
-
-        //// Hood Angle
-        //fireHoodTab.apply {
-        //    add(27.5, 0.0)
-        //    add(40.0, 0.07)
-        //    add(45.0, 0.07)
-        //    add(47.9, 0.16)
-        //    add(56.68, 0.165)
-        //    add(95.85, 0.16)
-        //}.createLUT()
     }
 }
