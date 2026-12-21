@@ -6,10 +6,10 @@ import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.ivy.groups.Groups.sequential
 import com.pedropathing.math.Pose
 import com.qualcomm.robotcore.util.ElapsedTime
-import com.seattlesolvers.solverslib.controller.PIDController
-import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.teamcode.config.Robot
+import org.firstinspires.ftc.teamcode.config.util.FlywheelGains
+import org.firstinspires.ftc.teamcode.config.util.FlywheelPIDSV
 import org.firstinspires.ftc.teamcode.config.util.MathUtil
 import org.firstinspires.ftc.teamcode.config.util.StateUtil
 import kotlin.math.roundToInt
@@ -33,15 +33,10 @@ class FiringSS(
     private var distance: Double = 0.0
     private var blockerOpen: Boolean = false
     private val voltTimer: ElapsedTime = ElapsedTime()
+    private val flywheel = FlywheelPIDSV()
     private lateinit var refPose: Pose
-    var kP: Double = 10.0
-    var kI: Double = 0.0
-    var kD: Double = 0.0
-    var voltRef: Double = 0.025
     var power: Double = 0.0
     var hoodAngle: Double = 0.0
-    val pid: PIDController = PIDController(0.025, 0.0, 0.0)
-    val feedforward: SimpleMotorFeedforward = SimpleMotorFeedforward(0.06, 0.00030, 0.0)
 
     fun letGo(): Command {
         return sequential(
@@ -94,8 +89,6 @@ class FiringSS(
                     this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
                 }
                 robot.hoodDS.set(this.hoodAngle)
-                pid.setPID(this.kP,this.kI,this.kI)
-                this.power = voltComp(this.power)
                 setSpeed(this.power)
             },
             Commands.infinite {
@@ -122,14 +115,9 @@ class FiringSS(
         }
     }
 
-    fun voltComp(power: Double): Double {
-        return (-1.0).coerceAtLeast(1.0.coerceAtMost(power * voltRef / volts))
-    }
-
     private fun setSpeed(output: Double) {
-        val speed = 1.0 * output * robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond
-        val velocity = pid.calculate(robot.fireM.correctedVelocity, speed) + feedforward.calculate(speed)
-        robot.fireM.set(velocity / robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond)
+        val target = output * robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond
+        robot.fireM.set(flywheel.calculate(target, robot.fireM.correctedVelocity, volts, FlywheelGains.get()))
     }
 
     fun reset() {
