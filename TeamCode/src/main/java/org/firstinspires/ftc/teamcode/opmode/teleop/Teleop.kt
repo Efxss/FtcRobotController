@@ -12,7 +12,7 @@ class Teleop : TeleOpMode() {
     companion object {
         @JvmField
         @Sorter(sort = 0)
-        var fkp: Double = 10.0
+        var fkp: Double = 0.025
         @JvmField
         @Sorter(sort = 1)
         var fki: Double = 0.0
@@ -21,28 +21,13 @@ class Teleop : TeleOpMode() {
         var fkd: Double = 0.0
         @JvmField
         @Sorter(sort = 3)
-        var fks: Double = 100.0
-        @JvmField
-        @Sorter(sort = 4)
-        var fkv: Double = 1.4
-        @JvmField
-        @Sorter(sort = 5)
         var fVoltRef: Double = 12.0
         @JvmField
-        @Sorter(sort = 6)
+        @Sorter(sort = 4)
         var privateHoodAngle: Double = 0.1
         @JvmField
-        @Sorter(sort = 7)
+        @Sorter(sort = 5)
         var privateWheelPower: Double = 0.56
-        @JvmField
-        @Sorter(sort = 8)
-        var fShotDropThreshold: Double = 70.0
-        @JvmField
-        @Sorter(sort = 9)
-        var fInitRampVel = 0.28
-        @JvmField
-        @Sorter(sort = 10)
-        var fLastRampVel = 0.5
 
     }
     override val alliance = Robot.Alliance.RED
@@ -60,10 +45,7 @@ class Teleop : TeleOpMode() {
         firingSS.apply {
             power = privateWheelPower; hoodAngle = privateHoodAngle
             kP = fkp; kI = fki; kD = fkd
-            kS = fks; kV = fkv
             voltRef = fVoltRef
-            shotDropThreshold = fShotDropThreshold
-            initRampVel = fInitRampVel; lastRampVel = fLastRampVel
         }
         robot.follower.update()
         elapsedTime.reset()

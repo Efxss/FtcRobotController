@@ -80,8 +80,6 @@ class DebugUtil(
             addData("Shooter Target", firingSS.targetVel())
             addData("Shooter Corrected Velocity", firingSS.getVelocity())
             addData("Shooter Output", robot.fireM.motorEx.power)
-            addData("Shooter Vel At Fire", firingSS.velAtFire)
-            addData("Shooter Volley Min Vel", firingSS.volleyMinVel)
             addData("Shooter Amps", robot.fireM.motorEx.getCurrent(CurrentUnit.MILLIAMPS))
             //addData("Shooter Velocity", firingSS.getVelocity())
             //addData("Shooter PIDF Calc", firingSS.power)
