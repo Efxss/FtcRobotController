@@ -15,7 +15,7 @@ class Teleop : TeleOpMode() {
         var privateHoodAngle: Double = 0.1
         @JvmField
         @Sorter(sort = 1)
-        var privateWheelPower: Double = 0.56
+        var privateWheelPower: Double = 0.53
 
     }
     override val alliance = Robot.Alliance.RED
@@ -29,7 +29,7 @@ class Teleop : TeleOpMode() {
     }
 
     override fun onLoop() {
-        //robot.follower.manual(dp)
+        robot.follower.manual(dp)
         firingSS.apply {
             power = privateWheelPower; hoodAngle = privateHoodAngle
         }

@@ -8,11 +8,11 @@ import com.bylazar.configurables.annotations.Configurable
  */
 @Configurable
 object FlywheelGains {
-    @JvmField var kP: Double = 0.0035
-    @JvmField var kI: Double = 0.0
+    @JvmField var kP: Double = 0.0061662
+    @JvmField var kI: Double = 0.0122346
     @JvmField var kD: Double = 0.0
-    @JvmField var kS: Double = 0.06
-    @JvmField var kV: Double = 0.0003
+    @JvmField var kS: Double = 0.1527537
+    @JvmField var kV: Double = 0.0004316
 
     fun get(): PIDSV = PIDSV(kP, kI, kD, kS, kV)
 

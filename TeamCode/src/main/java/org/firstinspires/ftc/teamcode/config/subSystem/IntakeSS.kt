@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.config.subSystem
 
 import com.pedropathing.ivy.Command
+import com.qualcomm.robotcore.util.ElapsedTime
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit
 import org.firstinspires.ftc.teamcode.config.Robot
@@ -36,32 +37,44 @@ class IntakeSS(
      * The Velocity of the transfer like what did you think it would be???
      */
     var transferSpeed: Double = 0.4
+    private var fullTimer: ElapsedTime = ElapsedTime()
+    private var fullTimerBool: Boolean = false
     private var currentVel: Double = 0.0
     private var pidfVelocity: Double = 0.0
-    private var velocityThreshold: Double = 280.0
-    private var milliAmpsThreshold: Double = 3000.0
-    private var lastMilliAmps: Double = 0.0
+    private var transferVelocityThreshold: Double = 280.0
+    private var intakeVelocityThreshold: Double = 1200.0
+    private var milliAmpsThreshold: Double = 3500.0
     private var rev = true
 
     fun runIntake(): Command = Command.build()
         .setExecute {
-            lastMilliAmps = robot.transferM.motorEx.getCurrent(CurrentUnit.MILLIAMPS)
             if (StateUtil.isTransferFullOver) {
                 StateUtil.isTransferFull = false
                 this.intakeSpeed = robot.intakeDef
                 this.transferSpeed = robot.intakeDef
             }
-            if ((abs(robot.transferM.velocity) <= this.velocityThreshold) &&
-                abs(robot.transferM.motorEx.getCurrent(CurrentUnit.MILLIAMPS) - lastMilliAmps) <= milliAmpsThreshold) {
-                StateUtil.isTransferFull = true
+            if ((abs(robot.transferM.velocity) <= this.transferVelocityThreshold) &&
+                abs(robot.transferM.motorEx.getCurrent(CurrentUnit.MILLIAMPS)) >= milliAmpsThreshold) {
+                if (!fullTimerBool) {
+                    fullTimer.reset()
+                    fullTimerBool = true
+                }
+                StateUtil.isTransferFull = fullTimer.milliseconds() >= 200.0
             } else {
                 StateUtil.isTransferFull = false
                 StateUtil.isTransferFullOver = false
+                fullTimerBool = false
             }
-            robot.intakeM.set(this.intakeSpeed)
+            robot.intakeM.set(
+                if (robot.intakeM.velocity <= intakeVelocityThreshold) {
+                    0.8
+                } else {
+                    this.intakeSpeed
+                }
+            )
             robot.transferM.set(this.transferSpeed)
         }
-        .setEnd { robot.intakeM.stopMotor(); robot.transferM.stopMotor() }
+        .setEnd { robot.intakeM.stopMotor(); robot.transferM.stopMotor(); fullTimerBool = false }
         .requiring(robot.intakeM, robot.transferM)
 
     private fun setRev(state: Boolean) {

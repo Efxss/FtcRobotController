@@ -22,7 +22,7 @@ class FiringSS(
     private var volts: Double = 0.0
     init {
         this.volts = robot.getVolts()
-        robot.fireM.inverted = false
+        robot.fireM.inverted = true
         robot.fireM.setRunMode(Motor.RunMode.RawPower)
         robot.fireM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
     }
@@ -32,6 +32,7 @@ class FiringSS(
     private val servoGo: Double = 0.42
     private var distance: Double = 0.0
     private var blockerOpen: Boolean = false
+    private var vx: Double = 0.0
     private val voltTimer: ElapsedTime = ElapsedTime()
     private val flywheel = FlywheelPIDSV()
     private lateinit var refPose: Pose
@@ -72,9 +73,10 @@ class FiringSS(
         return Groups.parallel(
             Commands.infinite {
                 this.currentVel = robot.fireM.correctedVelocity
+                this.vx = robot.follower.velocity().vx / 5
                 updateVolts()
                 if (autoCalc) {
-                    refPose = when (alliance) {
+                    this.refPose = when (alliance) {
                         Robot.Alliance.BLUE -> when (this.fieldHalf) {
                             Robot.FieldHalf.TOP -> robot.topBlueRefPose
                             Robot.FieldHalf.BOTTOM -> robot.bottomBlueRefPose
@@ -84,7 +86,8 @@ class FiringSS(
                             Robot.FieldHalf.BOTTOM -> robot.bottomRedRefPose
                         }
                     }
-                    distance = robot.follower.pose().distance(refPose)
+                    this.refPose.withX(this.vx)
+                    this.distance = robot.follower.pose().distance(refPose)
                     this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
                     this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
                 }

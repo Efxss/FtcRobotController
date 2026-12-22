@@ -52,6 +52,7 @@ class DebugUtil(
     ) {
         panels?.apply {
             addLine("=== PedroPathing ===")
+            addData("X Velocity", robot.follower.velocity().vx)
             addData("Follower Pose X", follower.pose().x())
             addData("Follower Pose Y", follower.pose().y())
             addData("Follower Heading", Math.toDegrees(follower.pose().heading()))

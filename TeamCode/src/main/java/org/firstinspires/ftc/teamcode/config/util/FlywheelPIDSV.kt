@@ -8,7 +8,7 @@ data class PIDSV(val kP: Double, val kI: Double, val kD: Double, val kS: Double,
 
 class FlywheelPIDSV {
     companion object {
-        const val REF_VOLTS = 12.0
+        const val REF_VOLTS = 8.5
         private const val I_ZONE = 200.0
         private const val I_MAX_POWER = 0.15
     }
