@@ -32,7 +32,6 @@ class FiringSS(
     private val servoGo: Double = 0.42
     private var distance: Double = 0.0
     private var blockerOpen: Boolean = false
-    private var vx: Double = 0.0
     private val voltTimer: ElapsedTime = ElapsedTime()
     private val flywheel = FlywheelPIDSV()
     private lateinit var refPose: Pose
@@ -73,7 +72,6 @@ class FiringSS(
         return Groups.parallel(
             Commands.infinite {
                 this.currentVel = robot.fireM.correctedVelocity
-                this.vx = robot.follower.velocity().vx / 5
                 updateVolts()
                 this.refPose = when (alliance) {
                     Robot.Alliance.BLUE -> when (this.fieldHalf) {
@@ -85,7 +83,7 @@ class FiringSS(
                         Robot.FieldHalf.BOTTOM -> robot.bottomRedRefPose
                     }
                 }
-                this.refPose.withX(this.refPose.x() + this.vx)
+                this.refPose.withX(this.refPose.x() + (robot.follower.velocity().vx / 5))
                 if (autoCalc) {
                     this.distance = robot.follower.pose().distance(refPose)
                     this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
@@ -119,7 +117,11 @@ class FiringSS(
     }
 
     private fun setSpeed(output: Double) {
-        val target = output * robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond
+        val target = if (!blockerOpen) {
+            (output - 0.05) * robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond
+        } else {
+            output * robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond
+        }
         robot.fireM.set(flywheel.calculate(target, robot.fireM.correctedVelocity, volts, FlywheelGains.get()))
     }
 

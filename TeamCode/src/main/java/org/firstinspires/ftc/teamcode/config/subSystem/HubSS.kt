@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.config.subSystem
 
 import com.qualcomm.hardware.lynx.LynxModule
 import com.qualcomm.robotcore.hardware.HardwareMap
-import com.qualcomm.robotcore.hardware.VoltageSensor
 
 /**
  * A utility for getting and sending information to the REV hub (Like bulk reads)
@@ -18,7 +17,6 @@ class HubSS (
 ) {
 
     private val hubs: List<LynxModule> = hardwareMap.getAll(LynxModule::class.java)
-    private var volts: Double = 0.0
 
     init {
         hubs.forEach { it.bulkCachingMode = LynxModule.BulkCachingMode.MANUAL }
