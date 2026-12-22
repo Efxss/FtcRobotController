@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.config.subSystem
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import com.seattlesolvers.solverslib.util.MathUtils
 import org.firstinspires.ftc.teamcode.config.Robot
+import org.firstinspires.ftc.teamcode.config.util.StateUtil
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -33,7 +34,11 @@ class TurretSS(
      */
     fun calcTurret(deg: Int) {
         this.rawDeg = deg - Math.toDegrees(robot.follower.pose().heading())
-        this.targetDeg = closestInRange(MathUtils.normalizeDegrees(this.rawDeg, false)).roundToInt()
+        this.targetDeg = if (!StateUtil.isFiring) {
+            closestInRange(MathUtils.normalizeDegrees(this.rawDeg, false)).roundToInt()
+        } else {
+            this.rawDeg.roundToInt()
+        }
         robot.turretM.setTargetPosition(degToTick(targetDeg))
         if (!robot.turretM.atTargetPosition()) {
             robot.turretM.set(-1.0)
@@ -49,16 +54,18 @@ class TurretSS(
             .minByOrNull { abs(it - current) } ?: angle
     }
 
+    private fun setDegTolerance(deg: Double) {
+        robot.turretM.setPositionTolerance(deg * (8192 / 360 * 2.75))
+    }
+
     fun degToTick(deg: Int): Int {
         return deg * (8192 / 360 * 2.75).roundToInt()
     }
 
+    fun atTarget(): Boolean = robot.turretM.atTargetPosition()
+
     fun reset() {
         robot.turretM.resetEncoder()
         robot.turretM.stopAndResetEncoder()
-    }
-
-    private fun setDegTolerance(deg: Double) {
-        robot.turretM.setPositionTolerance(deg * (8192 / 360 * 2.75))
     }
 }

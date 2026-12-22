@@ -50,14 +50,14 @@ class FiringSS(
                 robot.pollenBS.set(servoBlock)
                 blockerOpen = false
             },
-            Commands.instant { StateUtil.isFiring = false },
         ).requiring(robot.pollenBS)
     }
 
     fun execFiring(): Command {
         return sequential(
-            Commands.instant { StateUtil.isFiring = true },
+            Commands.waitUntil { robot.turret.atTarget() },
             Commands.instant {
+                StateUtil.isFiring = true
                 if (StateUtil.isTransferFull) {
                     intakeSS.transferSpeed = robot.intakeFireFull
                 } else {
@@ -65,7 +65,7 @@ class FiringSS(
                 }
             },
             letGo(),
-            Commands.instant { intakeSS.transferSpeed = robot.intakeDef },
+            Commands.instant { intakeSS.transferSpeed = robot.intakeDef; StateUtil.isFiring = false },
         )
     }
 
@@ -75,18 +75,18 @@ class FiringSS(
                 this.currentVel = robot.fireM.correctedVelocity
                 this.vx = robot.follower.velocity().vx / 5
                 updateVolts()
-                if (autoCalc) {
-                    this.refPose = when (alliance) {
-                        Robot.Alliance.BLUE -> when (this.fieldHalf) {
-                            Robot.FieldHalf.TOP -> robot.topBlueRefPose
-                            Robot.FieldHalf.BOTTOM -> robot.bottomBlueRefPose
-                        }
-                        Robot.Alliance.RED -> when (this.fieldHalf) {
-                            Robot.FieldHalf.TOP -> robot.topRedRefPose
-                            Robot.FieldHalf.BOTTOM -> robot.bottomRedRefPose
-                        }
+                this.refPose = when (alliance) {
+                    Robot.Alliance.BLUE -> when (this.fieldHalf) {
+                        Robot.FieldHalf.TOP -> robot.topBlueRefPose
+                        Robot.FieldHalf.BOTTOM -> robot.bottomBlueRefPose
                     }
-                    this.refPose.withX(this.vx)
+                    Robot.Alliance.RED -> when (this.fieldHalf) {
+                        Robot.FieldHalf.TOP -> robot.topRedRefPose
+                        Robot.FieldHalf.BOTTOM -> robot.bottomRedRefPose
+                    }
+                }
+                this.refPose.withX(this.refPose.x() + this.vx)
+                if (autoCalc) {
                     this.distance = robot.follower.pose().distance(refPose)
                     this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)
                     this.hoodAngle = robot.fireHoodTab.get(distance).coerceIn(0.0, 1.0)
