@@ -78,10 +78,14 @@ class IntakeSS(
         .requiring(robot.intakeM, robot.transferM)
 
     private fun setRev(state: Boolean) {
+        if (this.rev == state) {
+            return
+        }
         if (this.rev != state) {
             this.rev = state
+            robot.intakeM.inverted = this.rev
+            return
         }
-        robot.intakeM.inverted = !this.rev
     }
 
     fun reverseIntake(state: Boolean) {setRev(state)}
