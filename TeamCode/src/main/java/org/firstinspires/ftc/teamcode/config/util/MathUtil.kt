@@ -53,6 +53,7 @@ object MathUtil {
                 }
             }
         }
+        //dpx -= (robot.follower.velocity().vx / 1.5)
         val dx = dpx - currentPose.x()
         val dy = dpy - currentPose.y()
         return kotlin.math.atan2(dy, dx)

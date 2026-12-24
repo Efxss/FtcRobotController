@@ -54,7 +54,7 @@ class FiringSS(
 
     fun execFiring(): Command {
         return sequential(
-            Commands.waitUntil { robot.turret.atTarget() },
+            //Commands.waitUntil { robot.turret.atTarget() },
             Commands.instant {
                 StateUtil.isFiring = true
                 if (StateUtil.isTransferFull) {
@@ -83,7 +83,7 @@ class FiringSS(
                         Robot.FieldHalf.BOTTOM -> robot.bottomRedRefPose
                     }
                 }
-                this.refPose.withX(this.refPose.x() + (robot.follower.velocity().vx / 5))
+                //this.refPose.withX((this.refPose.x() - (robot.follower.velocity().vx)))
                 if (autoCalc) {
                     this.distance = robot.follower.pose().distance(refPose)
                     this.power = robot.fireTab.get(distance).coerceIn(0.0, 1.0)

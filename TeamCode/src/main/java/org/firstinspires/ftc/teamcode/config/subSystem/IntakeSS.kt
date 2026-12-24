@@ -72,7 +72,7 @@ class IntakeSS(
                     this.intakeSpeed
                 }
             )
-            robot.transferM.set(this.transferSpeed)
+            //robot.transferM.set(this.transferSpeed)
         }
         .setEnd { robot.intakeM.stopMotor(); robot.transferM.stopMotor(); fullTimerBool = false }
         .requiring(robot.intakeM, robot.transferM)

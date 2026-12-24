@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.config.subSystem
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import com.seattlesolvers.solverslib.util.MathUtils
 import org.firstinspires.ftc.teamcode.config.Robot
-import org.firstinspires.ftc.teamcode.config.util.StateUtil
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -15,7 +14,7 @@ class TurretSS(
         robot.turretM.resetEncoder()
         robot.turretM.setRunMode(Motor.RunMode.PositionControl)
         robot.turretM.setBuffer(0.9)
-        robot.turretM.positionCoefficient = 0.001
+        robot.turretM.positionCoefficient = 0.0006
         this.setDegTolerance(0.5)
     }
     private val ticksPerDeg: Double = 8192.0 / 360.0 * 2.75
@@ -34,11 +33,7 @@ class TurretSS(
      */
     fun calcTurret(deg: Int) {
         this.rawDeg = deg - Math.toDegrees(robot.follower.pose().heading())
-        this.targetDeg = if (!StateUtil.isFiring) {
-            closestInRange(MathUtils.normalizeDegrees(this.rawDeg, false)).roundToInt()
-        } else {
-            this.rawDeg.roundToInt()
-        }
+        this.targetDeg = closestInRange(MathUtils.normalizeDegrees(this.rawDeg, false)).roundToInt()
         robot.turretM.setTargetPosition(degToTick(targetDeg))
         if (!robot.turretM.atTargetPosition()) {
             robot.turretM.set(-1.0)

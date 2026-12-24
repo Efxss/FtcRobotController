@@ -25,14 +25,14 @@ class Teleop : TeleOpMode() {
     }
 
     override fun onStart() {
-        firingSS.calcFiring(false).schedule()
+        firingSS.calcFiring(true).schedule()
     }
 
     override fun onLoop() {
-        robot.follower.manual(dp)
-        firingSS.apply {
-            power = privateWheelPower; hoodAngle = privateHoodAngle
-        }
+        //robot.follower.manual(dp)
+        //firingSS.apply {
+        //    power = privateWheelPower; hoodAngle = privateHoodAngle
+        //}
         robot.follower.update()
         elapsedTime.reset()
     }
