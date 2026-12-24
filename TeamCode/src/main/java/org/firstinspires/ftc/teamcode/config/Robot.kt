@@ -114,9 +114,8 @@ class Robot(
         fireTab.apply {
             add(27.0, 0.50)
             add(35.0, 0.51)
-            add(45.0, 0.525)
-            add(49.0, 0.54)
-            add(54.0, 0.56)
+            add(45.0, 0.52)
+            add(49.0, 0.53)
         }.createLUT()
 
         // Hood Angle
@@ -125,7 +124,6 @@ class Robot(
             add(35.0, 0.03)
             add(45.0, 0.05)
             add(49.0, 0.09)
-            add(54.0, 0.11)
         }.createLUT()
     }
 }

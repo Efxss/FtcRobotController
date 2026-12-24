@@ -41,7 +41,7 @@ class IntakeSS(
     private var fullTimerBool: Boolean = false
     private var currentVel: Double = 0.0
     private var pidfVelocity: Double = 0.0
-    private var transferVelocityThreshold: Double = 280.0
+    private var transferVelocityThreshold: Double = 320.0
     private var intakeVelocityThreshold: Double = 1200.0
     private var milliAmpsThreshold: Double = 3500.0
     private var rev = true
@@ -67,7 +67,7 @@ class IntakeSS(
             }
             robot.intakeM.set(
                 if (robot.intakeM.velocity <= intakeVelocityThreshold) {
-                    0.8
+                    -this.intakeSpeed
                 } else {
                     this.intakeSpeed
                 }

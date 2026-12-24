@@ -53,7 +53,17 @@ object MathUtil {
                 }
             }
         }
-        //dpx -= (robot.follower.velocity().vx / 1.5)
+        //when (robot.follower.velocity().vx) {
+        //    in 0.0..30.0 -> {
+        //        dpx -= (robot.follower.velocity().vx / 1.3)
+        //    }
+        //    in 30.0..60.0 -> {
+        //        dpx -= (robot.follower.velocity().vx / 1.5)
+        //    }
+        //    in 60.0..600.0 -> {
+        //        dpx -= (robot.follower.velocity().vx / 2)
+        //    }
+        //}
         val dx = dpx - currentPose.x()
         val dy = dpy - currentPose.y()
         return kotlin.math.atan2(dy, dx)
