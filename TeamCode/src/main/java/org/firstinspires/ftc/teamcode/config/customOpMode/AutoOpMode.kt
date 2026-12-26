@@ -87,8 +87,8 @@ abstract class AutoOpMode : OpMode() {
 
     final override fun start() {
         resetRuntime()
-        //Scheduler.schedule(intakeSS.runIntake())
-        Scheduler.schedule(firingSS.calcFiring(false))
+        Scheduler.schedule(intakeSS.runIntake())
+        Scheduler.schedule(firingSS.calcFiring(true))
         Scheduler.schedule(firingSS.calcHalf())
         robot.genTab()
         onStart()
@@ -104,7 +104,7 @@ abstract class AutoOpMode : OpMode() {
         // Draw on Panels
         DrawingUtil.drawPose(robot.follower)
 
-
+        // Update PedroPathing
         robot.follower.update()
 
         //Show and update debug

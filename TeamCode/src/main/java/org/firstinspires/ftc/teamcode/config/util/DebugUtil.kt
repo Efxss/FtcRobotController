@@ -4,6 +4,7 @@ import com.bylazar.telemetry.TelemetryManager
 import com.pedropathing.follower.Follower
 import com.qualcomm.robotcore.hardware.Gamepad
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.subSystem.FiringSS
 import org.firstinspires.ftc.teamcode.config.subSystem.IntakeSS
@@ -60,6 +61,7 @@ class DebugUtil(
             addData("Dist To Bottom Red Cell", follower.pose().distance(robot.bottomRedRefPose))
             addLine("")
             addLine("=== HardWare ===")
+            addData("Ball Sensor Distance", robot.ballSensor.getDistance(DistanceUnit.MM))
             addData("Intake Real Speed", robot.intakeM.velocity)
             //addData("Intake Wanted Speed", intakeSS.intakeSpeed)
             //addData("Intake Amps", robot.intakeM.motorEx.getCurrent(CurrentUnit.MILLIAMPS))

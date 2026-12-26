@@ -118,7 +118,7 @@ class FiringSS(
 
     private fun setSpeed(output: Double) {
         val target = if (!blockerOpen) {
-            (output - 0.05) * robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond
+            (output - 0.1) * robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond
         } else {
             output * robot.fireM.motorEx.motorType.achieveableMaxTicksPerSecond
         }

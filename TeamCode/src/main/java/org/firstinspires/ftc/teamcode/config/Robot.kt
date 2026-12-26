@@ -9,6 +9,7 @@ import com.pedropathing.ivy.commands.Commands
 import com.pedropathing.ivy.groups.Groups
 import com.pedropathing.math.Pose
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver
+import com.qualcomm.hardware.rev.RevColorSensorV3
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.qualcomm.robotcore.hardware.PwmControl
 import com.qualcomm.robotcore.hardware.VoltageSensor
@@ -77,13 +78,13 @@ class Robot(
     val pnpt by lazy { hardwareMap["pnpt"] as GoBildaPinpointDriver } // CH I2C 2
 
     // Intake
-
     val intakeFull = 0.1
     val intakeFireFull = 0.9
     val intakeFireNonFull = 0.9
     val intakeDef = 0.65
     val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(0.1) as MotorEx } // EXH Motor 2
     val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.1) as MotorEx } // EXH Motor 1
+    val ballSensor by lazy { hardwareMap["ballSensor"] as RevColorSensorV3 } // EXH I2C 0
 
     // Shooter
     val fireM by lazy { MotorEx(hardwareMap,"fire",Motor.GoBILDA.BARE).setCachingTolerance(0.025) as MotorEx } // EXH Motor 0

@@ -32,9 +32,7 @@ abstract class TeleOpMode : OpMode() {
     protected var resetPose = Pose(9.0, 8.8, Math.toRadians(90.0))
     protected var dp: DrivePowers = ManualDrive.fieldCentric(0.0, 0.0, 0.0, 0.0)
     private var flowerDB = 0
-    private val firstFullTimer: Timing.Timer = Timing.Timer(1500, java.util.concurrent.TimeUnit.MILLISECONDS)
     private val intakeRate: Timing.Rate = Timing().Rate(25)
-    private var firstFullBool: Boolean = true
     lateinit var elapsedTime: ElapsedTime
 
 
@@ -104,8 +102,8 @@ abstract class TeleOpMode : OpMode() {
         resetRuntime()
         resetPose = when (alliance) {
             Robot.Alliance.BLUE -> { Pose(9.0, 9.0, Math.toRadians(90.0)) } // Corner
-            Robot.Alliance.RED -> { Pose(55.6, 9.0, Math.toRadians(90.0)) } // In front of bottom red cell
-            //Robot.Alliance.RED -> { Pose(9.0, 9.0, Math.toRadians(90.0)) }
+            //Robot.Alliance.RED -> { Pose(55.6, 9.0, Math.toRadians(90.0)) } // In front of bottom red cell
+            Robot.Alliance.RED -> { Pose(9.0, 9.0, Math.toRadians(90.0)) }
         }
         Scheduler.schedule(intakeSS.runIntake())
         Scheduler.schedule(firingSS.calcHalf())
@@ -120,12 +118,15 @@ abstract class TeleOpMode : OpMode() {
         // Run the Ivy Scheduler to actually update Commands
         Scheduler.execute()
 
+        // Draw on Panels
+        DrawingUtil.drawPose(robot.follower)
+
+        // Update PedroPathing
+        robot.follower.update()
+
         //Show and update debug
         debugUtil.showAllDebugTeleop(robot.follower,alliance,runtime,gamepad1,firingSS.getHalf(),firingSS,intakeSS,flowerDB,elapsedTime.milliseconds(),robot)
         debugUtil.update(telemetry)
-
-        // Draw on Panels
-        DrawingUtil.drawPose(robot.follower)
 
         when (alliance) {
             Robot.Alliance.BLUE -> {
@@ -185,8 +186,6 @@ abstract class TeleOpMode : OpMode() {
             }
         }
         if (StateUtil.isTransferFull) {
-            if (firstFullBool) { firstFullTimer.start();firstFullBool = false;return }
-            if (!firstFullTimer.done()) return
             if (!StateUtil.isFiring) {
                 if (intakeRate.atTime()) {
                     intakeSS.intakeSpeed = -robot.intakeDef

@@ -3,10 +3,9 @@ package org.firstinspires.ftc.teamcode.config.subSystem
 import com.pedropathing.ivy.Command
 import com.qualcomm.robotcore.util.ElapsedTime
 import com.seattlesolvers.solverslib.hardware.motors.Motor
-import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.util.StateUtil
-import kotlin.math.abs
 
 class IntakeSS(
     private val robot: Robot
@@ -27,6 +26,9 @@ class IntakeSS(
         robot.transferM.inverted = true
         //robot.transferM.setVeloCoefficients(1.0, 0.0, 0.000)
         //robot.transferM.setFeedforwardCoefficients(100.0, 1.83)
+
+        // Ball Sensor
+        robot.ballSensor.enableLed(false)
     }
 
     /**
@@ -41,20 +43,19 @@ class IntakeSS(
     private var fullTimerBool: Boolean = false
     private var currentVel: Double = 0.0
     private var pidfVelocity: Double = 0.0
-    private var transferVelocityThreshold: Double = 320.0
-    private var intakeVelocityThreshold: Double = 1200.0
-    private var milliAmpsThreshold: Double = 3500.0
+    private var transferVelocityThreshold: Double = 560.0
+    private var milliAmpsThreshold: Double = 3000.0
     private var rev = true
 
     fun runIntake(): Command = Command.build()
         .setExecute {
+            robot.ballSensor.getDistance(DistanceUnit.MM)
             if (StateUtil.isTransferFullOver) {
                 StateUtil.isTransferFull = false
                 this.intakeSpeed = robot.intakeDef
                 this.transferSpeed = robot.intakeDef
             }
-            if ((abs(robot.transferM.velocity) <= this.transferVelocityThreshold) &&
-                abs(robot.transferM.motorEx.getCurrent(CurrentUnit.MILLIAMPS)) >= milliAmpsThreshold) {
+            if (robot.ballSensor.getDistance(DistanceUnit.MM) <= 34.0) {
                 if (!fullTimerBool) {
                     fullTimer.reset()
                     fullTimerBool = true
@@ -65,14 +66,8 @@ class IntakeSS(
                 StateUtil.isTransferFullOver = false
                 fullTimerBool = false
             }
-            robot.intakeM.set(
-                if (robot.intakeM.velocity <= intakeVelocityThreshold) {
-                    -this.intakeSpeed
-                } else {
-                    this.intakeSpeed
-                }
-            )
-            //robot.transferM.set(this.transferSpeed)
+            robot.intakeM.set(this.intakeSpeed)
+            robot.transferM.set(this.transferSpeed)
         }
         .setEnd { robot.intakeM.stopMotor(); robot.transferM.stopMotor(); fullTimerBool = false }
         .requiring(robot.intakeM, robot.transferM)
