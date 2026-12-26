@@ -55,12 +55,12 @@ class IntakeSS(
                 this.intakeSpeed = robot.intakeDef
                 this.transferSpeed = robot.intakeDef
             }
-            if (robot.ballSensor.getDistance(DistanceUnit.MM) <= 34.0) {
+            if (robot.ballSensor.getDistance(DistanceUnit.MM) <= 35.0) {
                 if (!fullTimerBool) {
                     fullTimer.reset()
                     fullTimerBool = true
                 }
-                StateUtil.isTransferFull = fullTimer.milliseconds() >= 200.0
+                StateUtil.isTransferFull = fullTimer.milliseconds() >= 500.0
             } else {
                 StateUtil.isTransferFull = false
                 StateUtil.isTransferFullOver = false

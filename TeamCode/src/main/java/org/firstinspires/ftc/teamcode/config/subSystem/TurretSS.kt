@@ -34,6 +34,14 @@ class TurretSS(
     fun calcTurret(deg: Int) {
         this.rawDeg = deg - Math.toDegrees(robot.follower.pose().heading())
         this.targetDeg = closestInRange(MathUtils.normalizeDegrees(this.rawDeg, false)).roundToInt()
+        robot.turretM.setBuffer(
+            if (robot.follower.pose().y() in 66.0..76.0) {
+                0.25
+            }
+            else {
+                0.9
+            }
+        )
         robot.turretM.setTargetPosition(degToTick(targetDeg))
         if (!robot.turretM.atTargetPosition()) {
             robot.turretM.set(-1.0)
