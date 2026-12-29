@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode
 import com.qualcomm.robotcore.util.ElapsedTime
 import com.seattlesolvers.solverslib.util.Timing
 import org.firstinspires.ftc.teamcode.config.Robot
+import org.firstinspires.ftc.teamcode.config.pedroPathing.Constants
 import org.firstinspires.ftc.teamcode.config.subSystem.FiringSS
 import org.firstinspires.ftc.teamcode.config.subSystem.FlowerDSS
 import org.firstinspires.ftc.teamcode.config.subSystem.HubSS
@@ -88,6 +89,7 @@ abstract class TeleOpMode : OpMode() {
         hubSS = HubSS(hardwareMap)
         firingSS.reset()
         elapsedTime.reset()
+        Constants.foresightConfig.maxPathSpeed.set(1.0)
         onInit()
     }
 

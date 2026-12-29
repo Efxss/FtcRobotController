@@ -20,11 +20,11 @@ class IntakeSS(
         robot.intakeM.setFeedforwardCoefficients(100.0, 1.4)
 
         // transfer Motor
-        robot.transferM.setRunMode(Motor.RunMode.VelocityControl)
+        robot.transferM.setRunMode(Motor.RunMode.RawPower)
         robot.transferM.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT)
         robot.transferM.setBuffer(0.9)
         robot.transferM.inverted = true
-        //robot.transferM.setVeloCoefficients(1.0, 0.0, 0.000)
+        //robot.transferM.setVeloCoefficients(0.3, 0.0, 0.000)
         //robot.transferM.setFeedforwardCoefficients(100.0, 1.83)
 
         // Ball Sensor
@@ -38,7 +38,7 @@ class IntakeSS(
     /**
      * The Velocity of the transfer like what did you think it would be???
      */
-    var transferSpeed: Double = 0.4
+    var transferSpeed: Double = robot.transferDef
     private var fullTimer: ElapsedTime = ElapsedTime()
     private var fullTimerBool: Boolean = false
     private var currentVel: Double = 0.0
@@ -49,13 +49,12 @@ class IntakeSS(
 
     fun runIntake(): Command = Command.build()
         .setExecute {
-            robot.ballSensor.getDistance(DistanceUnit.MM)
             if (StateUtil.isTransferFullOver) {
                 StateUtil.isTransferFull = false
                 this.intakeSpeed = robot.intakeDef
                 this.transferSpeed = robot.intakeDef
             }
-            if (robot.ballSensor.getDistance(DistanceUnit.MM) <= 35.0) {
+            if (robot.ballSensor.getDistance(DistanceUnit.MM) <= 34.0) {
                 if (!fullTimerBool) {
                     fullTimer.reset()
                     fullTimerBool = true

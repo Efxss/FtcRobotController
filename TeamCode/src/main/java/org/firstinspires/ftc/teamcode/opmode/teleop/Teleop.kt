@@ -29,7 +29,7 @@ class Teleop : TeleOpMode() {
     }
 
     override fun onLoop() {
-        robot.follower.manual(dp)
+        //robot.follower.manual(dp)
         //firingSS.apply {
         //    power = privateWheelPower; hoodAngle = privateHoodAngle
         //}

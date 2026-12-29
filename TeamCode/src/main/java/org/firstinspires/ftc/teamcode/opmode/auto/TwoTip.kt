@@ -13,6 +13,7 @@ import com.pedropathing.paths.interpolator.Interpolator
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.customOpMode.AutoOpMode
 import org.firstinspires.ftc.teamcode.config.pedroPathing.Constants
+import org.firstinspires.ftc.teamcode.config.util.StateUtil
 
 open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
     lateinit var bottomCellStartWall: Pose
@@ -34,7 +35,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
     fun runAuto(): Command {
         val bottomSpikeSpeed: Command = Command.build()
             .setDone { robot.follower.completion() >= 0.4 }
-            .setEnd { Constants.foresightConfig.maxPathSpeed.at(0.2) }
+            .setEnd { Constants.foresightConfig.maxPathSpeed.set(0.2) }
         val bottomSpike = robot.p.of(9.0, 9.0, 180.0)
         val bottomSpikeScore = robot.p.of(34.0233, 119.27, 90.0)
         val bottomSpikeScoreSegment1Heading = robot.p.of(34.0233, 119.27, 180.0)
@@ -42,9 +43,9 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val bottomSpikeScoreSegment2End = robot.p.of(34.0233, 119.27, 90.0)
         val bottomSpikeScoreSegment3Heading = robot.p.of(34.0233, 119.27, 90.0)
 
-        val topFlowerOut = robot.p.of(46.6, 120.43, 90.0)
+        val topFlowerOut = robot.p.of(46.6, 120.5, 90.0)
         val topFlowerIn = robot.p.of(46.6, 125.5, 90.0)
-        val topFlower = robot.p.of(46.6, 126.0, 90.0)
+        val topFlower = robot.p.of(46.6, 125.5, 90.0)
 
         val bottomFlowerOut = robot.p.of(28.0, 47.0, 180.0)
         val bottomFlowerOutControl1 = robot.p.of(22.972, 80.6709, 0.0)
@@ -53,7 +54,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         val bottomFlowerOutSegment2End = robot.p.of(28.0, 47.0, 180.0)
         val bottomFlowerOutSegment3Heading = robot.p.of(28.0, 47.0, 180.0)
         val bottomFlowerIn: Pose = robot.p.of(16.25, 47.0, 180.0)
-        val bottomFlower = robot.p.of(13.25, 47.0, 180.0)
+        val bottomFlower = robot.p.of(15.25, 47.0, 180.0)
 
         val bottomFlowerScore = robot.p.of(37.6167, 122.6025, -90.0)
         val bottomFlowerScoreSegment1Start = robot.p.of(37.6167, 122.6025, 180.0)
@@ -92,21 +93,20 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         fun loadingZone(): Path = Paths.curve(bottomFlowerScore, loadingZoneControl1, loadingZone).constant(loadingZone)
 
         return Groups.sequential(
-            Commands.instant { intakeSS.intakeSpeed = -robot.intakeDef; intakeSS.transferSpeed = robot.intakeFull; Constants.foresightConfig.maxPathSpeed.at(1.0) },
-            //Commands.instant { firingSS.power = 0.0; firingSS.hoodAngle = 0.1 },
-            Commands.waitMs(750.0),
+            Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.intakeFull; Constants.foresightConfig.maxPathSpeed.set(1.0) },
+            Commands.waitMs(1200.0),
             firingSS.execFiring(),
-            Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.intakeFull; Constants.foresightConfig.maxPathSpeed.at(1.0) },
-            Commands.instant { Constants.foresightConfig.maxPathSpeed.at(0.4) },
+            Commands.instant { Constants.foresightConfig.maxPathSpeed.set(0.4) },
+            Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.transferDef },
             PedroCommands.follow(robot.follower, bottomSpike())
                 .with(bottomSpikeSpeed)
             ,
             Groups.parallel(
-                Commands.instant { Constants.foresightConfig.maxPathSpeed.at(1.0) },
+                Commands.instant { Constants.foresightConfig.maxPathSpeed.set(1.0) },
                 PedroCommands.follow(robot.follower, bottomSpikeScore()),
                 Groups.sequential(
-                    Commands.waitMs(400.0),
-                    Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull }
+                    Commands.waitMs(800.0),
+                    Commands.instant { intakeSS.intakeSpeed = -robot.intakeDef; intakeSS.transferSpeed = robot.intakeFull }
                 )
             ),
             firingSS.execFiring(),
@@ -114,51 +114,54 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
                 PedroCommands.follow(robot.follower, topFlowerOut()),
                 flowerDSS.down()
             ),
+            Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.transferDef },
             PedroCommands.follow(robot.follower, topFlower()
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.7))),
-            Commands.waitMs(1200.0),
-            Groups.sequential(
-                PedroCommands.follow(robot.follower, topFlowerRepeatOut()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
-                ),
-                PedroCommands.follow(robot.follower, topFlowerRepeatIn()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
-                ),
-                PedroCommands.follow(robot.follower, topFlowerRepeatOutTwo()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
-                ),
-                PedroCommands.follow(robot.follower, topFlowerRepeatInTwo()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
-                ),
-            ),
-            Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull },
+            Commands.waitUntil { StateUtil.isTransferFull },
+            //Groups.sequential(
+            //    PedroCommands.follow(robot.follower, topFlowerRepeatOut()
+            //        .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
+            //    ),
+            //    PedroCommands.follow(robot.follower, topFlowerRepeatIn()
+            //        .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
+            //    ),
+            //    PedroCommands.follow(robot.follower, topFlowerRepeatOutTwo()
+            //        .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
+            //    ),
+            //    PedroCommands.follow(robot.follower, topFlowerRepeatInTwo()
+            //        .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
+            //    ),
+            //),
+            Commands.instant { intakeSS.intakeSpeed = -robot.intakeDef; intakeSS.transferSpeed = robot.intakeFull },
             firingSS.execFiring(),
             Groups.parallel(
                 flowerDSS.down(),
                 PedroCommands.follow(robot.follower, bottomFlowerOut()),
             ),
+            Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.transferDef },
             PedroCommands.follow(robot.follower, bottomFlower()
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
             ),
             Commands.waitMs(900.0),
-            Groups.sequential(
-                PedroCommands.follow(robot.follower, bottomFlowerRepeatOut()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
-                ),
-                PedroCommands.follow(robot.follower, bottomFlowerRepeatIn()
-                    .with(Constants.foresightConfig.maxPathSpeed.at(0.6))
-                ),
-            ),
+            //Groups.sequential(
+            //    PedroCommands.follow(robot.follower, bottomFlowerRepeatOut()
+            //        .with(Constants.foresightConfig.maxPathSpeed.at(0.4))
+            //    ),
+            //    PedroCommands.follow(robot.follower, bottomFlowerRepeatIn()
+            //        .with(Constants.foresightConfig.maxPathSpeed.at(0.6))
+            //    ),
+            //),
             Groups.parallel(
                 PedroCommands.follow(robot.follower, bottomFlowerScore()),
                 Groups.sequential(
                     Commands.waitMs(750.0),
                     flowerDSS.back(),
-                    Commands.instant { intakeSS.intakeSpeed = robot.intakeFull; intakeSS.transferSpeed = robot.intakeFull }
+                    Commands.instant { intakeSS.intakeSpeed = -robot.intakeDef; intakeSS.transferSpeed = robot.intakeFull }
                 ),
             ),
             Commands.waitMs(75.0),
             firingSS.execFiring(),
+            Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.transferDef; Constants.foresightConfig.maxPathSpeed.set(1.0) },
             Groups.parallel(
                 PedroCommands.follow(robot.follower, loadingZone()),
                 flowerDSS.back(),

@@ -63,8 +63,8 @@ class Robot(
     fun initPanels() { panels = PanelsTelemetry.telemetry }
     lateinit var follower: Follower
     var p: PoseFactory = PoseFactory.degrees()
-    val bottomRedRefPose: Pose = Pose(60.0,54.0)
-    val topRedRefPose: Pose = Pose(60.0,85.0)
+    val bottomRedRefPose: Pose = Pose(56.0,54.0)
+    val topRedRefPose: Pose = Pose(56.0,85.0)
     val bottomBlueRefPose: Pose = Pose(84.0,54.0)
     val topBlueRefPose: Pose = Pose(84.0,85.0)
     fun initPedro() {
@@ -82,8 +82,9 @@ class Robot(
     val intakeFireFull = 0.9
     val intakeFireNonFull = 0.9
     val intakeDef = 0.65
-    val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(0.1) as MotorEx } // EXH Motor 2
-    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.1) as MotorEx } // EXH Motor 1
+    val transferDef = 0.4
+    val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 2
+    val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 1
     val ballSensor by lazy { hardwareMap["ballSensor"] as RevColorSensorV3 } // EXH I2C 0
 
     // Shooter
@@ -106,7 +107,7 @@ class Robot(
     // Hood Angle
     val fireHoodTab = InterpLUT()
 
-    // Objects, Classes and Functions
+    // Objects, Classes (Even though I made every class above this) and Functions
 
     fun getVolts(): Double = this.voltageSensor.voltage
 
@@ -117,6 +118,8 @@ class Robot(
             add(35.0, 0.51)
             add(45.0, 0.52)
             add(49.0, 0.53)
+            add(53.0, 0.559)
+            add(78.0, 0.58)
         }.createLUT()
 
         // Hood Angle
@@ -125,6 +128,8 @@ class Robot(
             add(35.0, 0.03)
             add(45.0, 0.05)
             add(49.0, 0.09)
+            add(53.0, 0.10)
+            add(78.0, 0.12)
         }.createLUT()
     }
 }
