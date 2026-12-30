@@ -21,7 +21,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
         if (alliance == Robot.Alliance.BLUE) {
             robot.p = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75)
         }
-        bottomCellStartWall = robot.p.of(31.8, 9.0, 180.0)
+        bottomCellStartWall = robot.p.of(37.4, 9.0, 180.0)
         robot.follower.setPose(bottomCellStartWall)
     }
 
@@ -34,7 +34,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
 
     fun runAuto(): Command {
         val bottomSpikeSpeed: Command = Command.build()
-            .setDone { robot.follower.completion() >= 0.4 }
+            .setDone { robot.follower.completion() >= 0.6 }
             .setEnd { Constants.foresightConfig.maxPathSpeed.set(0.2) }
         val bottomSpike = robot.p.of(9.0, 9.0, 180.0)
         val bottomSpikeScore = robot.p.of(34.0233, 119.27, 90.0)
@@ -96,16 +96,14 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
             Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.intakeFull; Constants.foresightConfig.maxPathSpeed.set(1.0) },
             Commands.waitMs(1200.0),
             firingSS.execFiring(),
-            Commands.instant { Constants.foresightConfig.maxPathSpeed.set(0.4) },
-            Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.transferDef },
+            Commands.instant { intakeSS.intakeSpeed = robot.intakeDef; intakeSS.transferSpeed = robot.transferDef; Constants.foresightConfig.maxPathSpeed.set(0.6) },
             PedroCommands.follow(robot.follower, bottomSpike())
-                .with(bottomSpikeSpeed)
-            ,
+                .with(bottomSpikeSpeed),
             Groups.parallel(
                 Commands.instant { Constants.foresightConfig.maxPathSpeed.set(1.0) },
                 PedroCommands.follow(robot.follower, bottomSpikeScore()),
                 Groups.sequential(
-                    Commands.waitMs(800.0),
+                    Commands.waitMs(2000.0),
                     Commands.instant { intakeSS.intakeSpeed = -robot.intakeDef; intakeSS.transferSpeed = robot.intakeFull }
                 )
             ),
@@ -142,7 +140,7 @@ open class TwoTip(override val alliance: Robot.Alliance) : AutoOpMode() {
             PedroCommands.follow(robot.follower, bottomFlower()
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.7))
             ),
-            Commands.waitMs(900.0),
+            Commands.waitUntil { StateUtil.isTransferFull },
             //Groups.sequential(
             //    PedroCommands.follow(robot.follower, bottomFlowerRepeatOut()
             //        .with(Constants.foresightConfig.maxPathSpeed.at(0.4))

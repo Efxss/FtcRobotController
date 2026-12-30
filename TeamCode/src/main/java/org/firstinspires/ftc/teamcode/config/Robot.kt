@@ -63,8 +63,8 @@ class Robot(
     fun initPanels() { panels = PanelsTelemetry.telemetry }
     lateinit var follower: Follower
     var p: PoseFactory = PoseFactory.degrees()
-    val bottomRedRefPose: Pose = Pose(56.0,54.0)
-    val topRedRefPose: Pose = Pose(56.0,85.0)
+    val bottomRedRefPose: Pose = Pose(57.0,54.0)
+    val topRedRefPose: Pose = Pose(57.0,85.0)
     val bottomBlueRefPose: Pose = Pose(84.0,54.0)
     val topBlueRefPose: Pose = Pose(84.0,85.0)
     fun initPedro() {

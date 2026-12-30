@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-29T01:57:45.235Z",
+  "timestamp": "2026-12-30T21:54:48.103Z",
   "startPoint": {
-    "x": 31.8,
+    "x": 37.4,
     "y": 9,
     "name": "bottomCellStartWall",
     "locked": false,
@@ -571,8 +571,10 @@
     "strafeVelocity": 65,
     "aVelocity": 3.141592653589793,
     "kFriction": 0.1,
-    "rLength": 17.5,
+    "rLength": 17.9,
     "rWidth": 17.5,
+    "drivetrainOffsetX": 0,
+    "drivetrainOffsetY": 0,
     "safetyMargin": 1,
     "maxAcceleration": 50,
     "maxDeceleration": 50
