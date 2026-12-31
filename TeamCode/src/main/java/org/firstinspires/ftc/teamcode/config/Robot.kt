@@ -81,7 +81,7 @@ class Robot(
     val intakeFull = 0.1
     val intakeFireFull = 0.9
     val intakeFireNonFull = 0.9
-    val intakeDef = 0.65
+    val intakeDef = 0.8
     val transferDef = 0.4
     val intakeM by lazy { MotorEx(hardwareMap,"intake",Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 2
     val transferM by lazy { MotorEx(hardwareMap, "transfer", Motor.GoBILDA.BARE).setCachingTolerance(0.05) as MotorEx } // EXH Motor 1
@@ -96,8 +96,9 @@ class Robot(
     val turretM by lazy { MotorEx(hardwareMap, "turret", Motor.GoBILDA.RPM_312).setCachingTolerance(0.04) as MotorEx } // EXH Motor 3
     val turret by lazy { TurretSS(this) }
 
-    // Flower DeScorer
-    val flowerDS by lazy { ServoEx(hardwareMap,"fds").setCachingTolerance(0.3) as ServoEx }  // CH Servo 1
+    // Flower DeScorers
+    val flowerDS1 by lazy { ServoEx(hardwareMap,"fds1").setCachingTolerance(0.1) as ServoEx }  // CH Servo 1
+    val flowerDS2 by lazy { ServoEx(hardwareMap,"fds2").setCachingTolerance(0.1) as ServoEx }  // CH Servo 2
 
     // Tables and refs
 

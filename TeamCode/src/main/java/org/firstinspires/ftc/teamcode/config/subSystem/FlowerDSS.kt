@@ -8,18 +8,23 @@ class FlowerDSS(
     private val robot: Robot
 ) {
     private val servoBack = 0.0
-    private val servoGo = 0.53
+    private val servoGo = 0.42
+    private val servoTwoOffset = 0.007
 
     init {
-        robot.flowerDS.inverted = true
-        robot.flowerDS.set(servoBack)
+        robot.flowerDS1.inverted = false
+        robot.flowerDS2.inverted = true
+        robot.flowerDS1.set(this.servoBack)
+        robot.flowerDS2.set(this.servoBack + this.servoTwoOffset)
     }
 
     fun down(): Command = Commands.instant {
-        robot.flowerDS.set(this.servoGo)
+        robot.flowerDS1.set(this.servoGo)
+        robot.flowerDS2.set(this.servoGo + this.servoTwoOffset)
     }
 
     fun back(): Command = Commands.instant {
-        robot.flowerDS.set(this.servoBack)
+        robot.flowerDS1.set(this.servoBack)
+        robot.flowerDS2.set(this.servoBack + this.servoTwoOffset)
     }
 }
