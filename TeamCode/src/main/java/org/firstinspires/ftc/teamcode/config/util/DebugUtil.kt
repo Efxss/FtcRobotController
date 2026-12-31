@@ -103,7 +103,8 @@ class DebugUtil(
     }
 
     fun showInit() {
-        panels?.debug("Init Started")
+        panels?.addLine("Init Started")
+        panels?.addLine("Make Sure You Ran The Turret Reset Script Or The Turret Might Not Work")
     }
     fun update(telemetry: org.firstinspires.ftc.robotcore.external.Telemetry) {
         panels?.update(telemetry)

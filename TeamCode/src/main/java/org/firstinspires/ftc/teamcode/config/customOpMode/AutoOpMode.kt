@@ -1,7 +1,13 @@
 package org.firstinspires.ftc.teamcode.config.customOpMode
 
+import com.pedropathing.follower.Follower
+import com.pedropathing.ivy.Command
 import com.pedropathing.ivy.Scheduler
+import com.pedropathing.ivy.commands.Commands
+import com.pedropathing.ivy.pedro.PedroCommands
+import com.pedropathing.paths.Path
 import com.qualcomm.robotcore.eventloop.opmode.OpMode
+import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.teamcode.config.Robot
 import org.firstinspires.ftc.teamcode.config.subSystem.FiringSS
 import org.firstinspires.ftc.teamcode.config.subSystem.FlowerDSS
@@ -10,6 +16,7 @@ import org.firstinspires.ftc.teamcode.config.subSystem.IntakeSS
 import org.firstinspires.ftc.teamcode.config.util.DebugUtil
 import org.firstinspires.ftc.teamcode.config.util.DrawingUtil
 import org.firstinspires.ftc.teamcode.config.util.StateUtil
+import kotlin.math.abs
 
 /**
  * Custom-made OpMode for making an Auto that has needed code for a OpMode
@@ -122,4 +129,20 @@ abstract class AutoOpMode : OpMode() {
     }
 
     // Custom functions
+
+    // Is Stuck Code
+    private val isStuckTimer = ElapsedTime()
+
+    val isStuck: Boolean
+        get() = robot.follower.following() && isStuckTimer.milliseconds() >= 500.0
+
+    fun isStuckUpdate(): Command = Commands.infinite {
+        val velocity = robot.follower.velocity()
+        // First Number for linSpeed is the min in/s and the last number is the min rad/s
+        val moving = velocity.linSpeed() > 10.0 || abs(velocity.omega) > 0.2
+        if (!robot.follower.following() || moving) isStuckTimer.reset()
+    }
+    fun followToStuck(follower: Follower, path: Path): Command = PedroCommands.follow(follower, path)
+        .setDone { follower.atParametricEnd() || this.isStuck }
+        .setEnd { if (this.isStuck) follower.stop() }
 }
